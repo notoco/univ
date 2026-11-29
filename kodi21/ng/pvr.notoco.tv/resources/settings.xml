@@ -41,6 +41,11 @@
             <heading>30039</heading>
           </control>
         </setting>
+        <setting id="channelGroups" type="boolean" label="30041" help="30042">
+          <level>0</level>
+          <default>false</default>
+          <control type="toggle"/>
+        </setting>
         <setting id="guideUrl" type="string" label="30004" help="30005">
           <level>0</level>
           <default></default>
@@ -72,6 +77,11 @@
           <control type="slider" format="integer">
             <popup>false</popup>
           </control>
+        </setting>
+        <setting id="resumeArchive" type="boolean" label="30043" help="30044">
+          <level>0</level>
+          <default>false</default>
+          <control type="toggle"/>
         </setting>
       </group>
       <group id="2" label="30006">

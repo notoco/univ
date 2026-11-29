@@ -155,3 +155,23 @@ msgstr ""
 msgctxt "#30040"
 msgid "http(s) address of the provider's M3U list."
 msgstr ""
+
+msgctxt "#30041"
+msgid "Channel groups from the list"
+msgstr ""
+
+msgctxt "#30042"
+msgid "The groups of the M3U list (group-title) as channel groups in Kodi."
+msgstr ""
+
+msgctxt "#30043"
+msgid "Resume archive programmes"
+msgstr ""
+
+msgctxt "#30044"
+msgid "A programme from the archive watched in part asks whether to play on from where it stopped."
+msgstr ""
+
+msgctxt "#30045"
+msgid "Resume from %s?"
+msgstr ""
