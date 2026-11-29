@@ -137,7 +137,8 @@ class ResumePlayer(xbmc.Player):
         self.pause()
         # "Resume from h:mm:ss?" OK / Cancel (Kodi's strings 186, 222)
         if xbmcgui.Dialog().yesno(addon.getAddonInfo('name'), addon.getLocalizedString(30045) % clock_text(position),
-                                  nolabel=xbmc.getLocalizedString(222), yeslabel=xbmc.getLocalizedString(186)):
+                                  nolabel=xbmc.getLocalizedString(222), yeslabel=xbmc.getLocalizedString(186),
+                                  defaultbutton=xbmcgui.DLG_YESNO_YES_BTN):
             self.seekTime(position)
         self.pause()
 

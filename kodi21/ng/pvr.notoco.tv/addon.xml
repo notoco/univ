@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addon
   id="pvr.notoco.tv"
-  version="1.1.5~ng"
+  version="1.1.6~ng"
   name="Notoco TV"
   provider-name="notoco">
   <requires>
@@ -17,7 +17,7 @@
   </requires>
   <extension
     point="kodi.pvrclient"
-    library_linux="pvr.notoco.tv.so.1.1.5"/>
+    library_linux="pvr.notoco.tv.so.1.1.6"/>
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
     <platform>linux</platform>
@@ -26,6 +26,15 @@
     <summary lang="pl_PL">Klient TV dla listy IPTV z serwera Flussonic</summary>
     <description lang="en_GB">Live TV, a seekable archive and recordings from the archive. The add-on reads the streams itself, so a channel switch takes a fraction of a second.</description>
     <description lang="pl_PL">Telewizja na żywo, archiwum z przewijaniem i nagrania z archiwum. Dodatek sam czyta strumienie, więc zmiana kanału trwa ułamek sekundy.</description>
+    <news>1.1.6
+- Wznawianie programów z archiwum (opcja): „Wznowić od h:mm:ss?”
+- Grupy kanałów z listy (opcja), lista kanałów odświeżana co 4 godziny
+- Przewodnik: rok, sezon i odcinek, kategoria wiekowa, ocena, obsada i reżyser
+- Przewodnik tylko z dni ustawionych w Kodi, wczytywany strumieniowo z kopii .gz: kilkanaście razy mniej pamięci
+- Pamięć zwalniana po zamknięciu kanału, mniejsze bufory i mniej odczytów przy odtwarzaniu
+- Nagrania z rokiem, sezonem i odcinkiem; wolne miejsce na dysku w Kodi
+- Numery kanałów z tvg-chno
+- Poprawka: zawieszenie Kodi przy wyłączaniu dodatku podczas aktualizacji przewodnika</news>
     <assets>
       <icon>icon.png</icon>
     </assets>
