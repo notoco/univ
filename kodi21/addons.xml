@@ -2,7 +2,7 @@
 <addons>
 <addon
   id="pvr.notoco.tv"
-  version="1.1.8"
+  version="1.1.9"
   name="Notoco TV"
   provider-name="notoco">
   <requires>
@@ -18,7 +18,7 @@
   </requires>
   <extension
     point="kodi.pvrclient"
-    library_linux="pvr.notoco.tv.so.1.1.8"/>
+    library_linux="pvr.notoco.tv.so.1.1.9"/>
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
     <platform>linux-aarch64</platform>
@@ -27,7 +27,10 @@
     <summary lang="pl_PL">Klient TV dla listy IPTV z serwera Flussonic</summary>
     <description lang="en_GB">Live TV, a seekable archive and recordings from the archive. The add-on reads the streams itself, so a channel switch takes a fraction of a second.</description>
     <description lang="pl_PL">Telewizja na żywo, archiwum z przewijaniem i nagrania z archiwum. Dodatek sam czyta strumienie, więc zmiana kanału trwa ułamek sekundy.</description>
-    <news>1.1.8
+    <news>1.1.9
+- Wolne włączenie kanału (ponad 1 s) zapisuje w logu czas odpowiedzi serwera
+
+1.1.8
 - Poprawka: przewodnik dalej odświeżał wszystkie kanały co 12 godzin (każdy nowy plik EPG zaczyna się dzień później)
 
 1.1.7
@@ -50,7 +53,7 @@
 </addon>
 <addon
   id="pvr.notoco.tv"
-  version="1.1.8~ng"
+  version="1.1.9~ng"
   name="Notoco TV"
   provider-name="notoco">
   <requires>
@@ -66,7 +69,7 @@
   </requires>
   <extension
     point="kodi.pvrclient"
-    library_linux="pvr.notoco.tv.so.1.1.8"/>
+    library_linux="pvr.notoco.tv.so.1.1.9"/>
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
     <platform>linux</platform>
@@ -75,7 +78,10 @@
     <summary lang="pl_PL">Klient TV dla listy IPTV z serwera Flussonic</summary>
     <description lang="en_GB">Live TV, a seekable archive and recordings from the archive. The add-on reads the streams itself, so a channel switch takes a fraction of a second.</description>
     <description lang="pl_PL">Telewizja na żywo, archiwum z przewijaniem i nagrania z archiwum. Dodatek sam czyta strumienie, więc zmiana kanału trwa ułamek sekundy.</description>
-    <news>1.1.8
+    <news>1.1.9
+- Wolne włączenie kanału (ponad 1 s) zapisuje w logu czas odpowiedzi serwera
+
+1.1.8
 - Poprawka: przewodnik dalej odświeżał wszystkie kanały co 12 godzin (każdy nowy plik EPG zaczyna się dzień później)
 
 1.1.7
