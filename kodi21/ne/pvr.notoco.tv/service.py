@@ -6,8 +6,13 @@ broadcast after a pause or a rewind; a programme from the archive: the previous 
 
 Resuming (the resumeArchive setting): the add-on writes the archive programme it opens to
 opened.txt; the service keeps the watched position of each programme in resume.json and, when one
-watched in part is opened again, asks whether to play on from there (Kodi has no resume point for a
-programme from the guide).
+watched in part is opened again, asks whether to play on from there, or plays on at once (resumeAsk
+off) (Kodi has no resume point for a programme from the guide).
+
+The buttons of the Tools category send NotifyAll(pvr.notoco.tv,<action>) after the settings are
+saved and closed. "clear_resume" is done here; the others belong to the add-on, which hears only
+its settings: the service writes "<action> <time>" to the hidden "command" setting and Kodi passes
+it to the add-on with the next settings transfer.
 """
 
 from __future__ import annotations
@@ -42,10 +47,10 @@ LIVE_EDGE_SECONDS = 15  # a live position further behind than this is time shift
 OPENED_PATH = 'special://profile/addon_data/pvr.notoco.tv/opened.txt'
 RESUME_PATH = 'special://profile/addon_data/pvr.notoco.tv/resume.json'
 OPENED_FRESH_SECONDS = 60  # opened.txt older than this belongs to an earlier playback
-RESUME_FROM_SECONDS = 60  # a programme watched less than this starts from its beginning
 WATCHED_END_SECONDS = 120  # a programme watched up to this close to its end is finished
-RESUME_KEEP_DAYS = 10  # the longest archive
 TRACK_SECONDS = 5  # how often the playing position is read
+ADDON_COMMANDS = ('refresh_playlist', 'refresh_guide', 'test_connection', 'status', 'choose_groups')
+SETTINGS_CLOSE_SECONDS = 3  # the settings dialog closing before a command is written
 
 
 def jsonrpc(method: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -132,7 +137,13 @@ class ResumePlayer(xbmc.Player):
         xbmcvfs.delete(OPENED_PATH)
         self.programme, self.duration, self.position = fields[0], int(fields[1]), 0.0
         position = (self.load().get(self.programme) or {}).get('position', 0)
-        if position < RESUME_FROM_SECONDS:
+        if position < resume_from_seconds(addon):
+            return
+        if not addon.getSettingBool('resumeAsk'):
+            self.seekTime(position)
+            xbmcgui.Dialog().notification(addon.getAddonInfo('name'),
+                                          addon.getLocalizedString(30132) % clock_text(position),
+                                          addon.getAddonInfo('icon'), 3000, False)
             return
         self.pause()
         # "Resume from h:mm:ss?" OK / Cancel (Kodi's strings 186, 222)
@@ -157,13 +168,14 @@ class ResumePlayer(xbmc.Player):
         """The watched position of the programme that stopped (finished ones are forgotten)."""
         if not self.programme:
             return
+        addon = xbmcaddon.Addon(ADDON_ID)
         store = self.load()
         finished = self.duration and self.position > self.duration - WATCHED_END_SECONDS
-        if self.position < RESUME_FROM_SECONDS or finished:
+        if self.position < resume_from_seconds(addon) or finished:
             store.pop(self.programme, None)
         else:
             store[self.programme] = {'position': self.position, 'saved': time.time()}
-        oldest = time.time() - RESUME_KEEP_DAYS * 86400
+        oldest = time.time() - max(1, addon.getSettingInt('resumeKeepDays')) * 86400
         store = {key: value for key, value in store.items() if value.get('saved', 0) > oldest}
         write_text(RESUME_PATH, json.dumps(store))
         self.programme = ''
@@ -177,19 +189,52 @@ class ResumePlayer(xbmc.Player):
             return {}
 
 
-def install_keymap() -> None:
-    """Writes the keymap when it differs, then Kodi reloads its keymaps."""
-    with xbmcvfs.File(KEYMAP_PATH) as current:
-        if current.read() == KEYMAP:
-            return
-    xbmcvfs.mkdirs('special://profile/keymaps/')
-    with xbmcvfs.File(KEYMAP_PATH, 'w') as keymap:
-        keymap.write(KEYMAP)
+def resume_from_seconds(addon: xbmcaddon.Addon) -> int:
+    """A programme watched less than this starts from its beginning."""
+    return max(1, addon.getSettingInt('resumeMinMinutes')) * 60
+
+
+def apply_keymap() -> None:
+    """The keymap written when the keys are on (and it differs), removed when they are off; Kodi
+    reloads its keymaps after a change."""
+    wanted = xbmcaddon.Addon(ADDON_ID).getSettingBool('hotkeys')
+    if wanted:
+        with xbmcvfs.File(KEYMAP_PATH) as current:
+            if current.read() == KEYMAP:
+                return
+        xbmcvfs.mkdirs('special://profile/keymaps/')
+        with xbmcvfs.File(KEYMAP_PATH, 'w') as keymap:
+            keymap.write(KEYMAP)
+    elif xbmcvfs.exists(KEYMAP_PATH):
+        xbmcvfs.delete(KEYMAP_PATH)
+    else:
+        return
     xbmc.executebuiltin('Action(reloadkeymaps)')
 
 
+def clear_resume() -> None:
+    """Forgets every resume position, after a question."""
+    addon = xbmcaddon.Addon(ADDON_ID)
+    if not xbmcgui.Dialog().yesno(addon.getAddonInfo('name'), addon.getLocalizedString(30130)):
+        return
+    xbmcvfs.delete(RESUME_PATH)
+    xbmcgui.Dialog().notification(addon.getAddonInfo('name'), addon.getLocalizedString(30131),
+                                  addon.getAddonInfo('icon'), 3000, False)
+
+
+def send_command(monitor: xbmc.Monitor, action: str) -> None:
+    """An action for the add-on: written to its hidden "command" setting once the settings dialog
+    has closed (a write while it is open would only change the dialog)."""
+    waited = 0.0
+    while xbmc.getCondVisibility('Window.IsActive(addonsettings)') and waited < SETTINGS_CLOSE_SECONDS:
+        if monitor.waitForAbort(0.1):
+            return
+        waited += 0.1
+    xbmcaddon.Addon(ADDON_ID).setSetting('command', f'{action} {time.time():.3f}')
+
+
 class Monitor(xbmc.Monitor):
-    """Receives the keys sent by the keymap (NotifyAll)."""
+    """Receives the keys sent by the keymap and the buttons of the settings (NotifyAll)."""
 
     def onNotification(self, sender: str, method: str, data: str) -> None:
         if sender != ADDON_ID:
@@ -199,10 +244,17 @@ class Monitor(xbmc.Monitor):
             from_start()
         elif action == 'skip_next':
             skip_next()
+        elif action == 'clear_resume':
+            clear_resume()
+        elif action in ADDON_COMMANDS:
+            send_command(self, action)
+
+    def onSettingsChanged(self) -> None:
+        apply_keymap()
 
 
 if __name__ == '__main__':
-    install_keymap()
+    apply_keymap()
     monitor = Monitor()
     player = ResumePlayer()
     while not monitor.waitForAbort(TRACK_SECONDS):

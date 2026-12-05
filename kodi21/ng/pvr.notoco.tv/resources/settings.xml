@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <settings version="1">
   <section id="pvr.notoco.tv">
-    <category id="main" label="30000">
-      <group id="1" label="30001">
+    <category id="main" label="30001">
+      <group id="1">
         <setting id="playlistSource" type="integer" label="30035" help="30036">
           <level>0</level>
           <default>0</default>
@@ -16,27 +16,27 @@
         </setting>
         <setting id="playlist" type="path" label="30002" help="30003">
           <level>0</level>
-          <dependencies>
-            <dependency type="visible" setting="playlistSource">0</dependency>
-          </dependencies>
-          <default></default>
+          <default/>
           <constraints>
             <allowempty>true</allowempty>
             <writable>false</writable>
           </constraints>
+          <dependencies>
+            <dependency type="visible" setting="playlistSource">0</dependency>
+          </dependencies>
           <control type="button" format="file">
             <heading>30002</heading>
           </control>
         </setting>
         <setting id="playlistUrl" type="string" label="30039" help="30040">
           <level>0</level>
-          <default></default>
-          <dependencies>
-            <dependency type="visible" setting="playlistSource">1</dependency>
-          </dependencies>
+          <default/>
           <constraints>
             <allowempty>true</allowempty>
           </constraints>
+          <dependencies>
+            <dependency type="visible" setting="playlistSource">1</dependency>
+          </dependencies>
           <control type="edit" format="string">
             <heading>30039</heading>
           </control>
@@ -46,9 +46,66 @@
           <default>false</default>
           <control type="toggle"/>
         </setting>
+        <setting id="chooseGroups" type="string" label="30054" help="30055">
+          <level>1</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="button" format="action">
+            <data>NotifyAll(pvr.notoco.tv,choose_groups)</data>
+            <close>true</close>
+            <hidevalue>true</hidevalue>
+          </control>
+        </setting>
+        <setting id="groups" type="string" label="30000" help="">
+          <level>4</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="edit" format="string"/>
+        </setting>
+        <setting id="channelNumbering" type="integer" label="30056" help="30057">
+          <level>2</level>
+          <default>0</default>
+          <constraints>
+            <options>
+              <option label="30058">0</option>
+              <option label="30059">1</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="playlistRefreshHours" type="integer" label="30060" help="30061">
+          <level>2</level>
+          <default>4</default>
+          <constraints>
+            <minimum>1</minimum>
+            <step>1</step>
+            <maximum>24</maximum>
+          </constraints>
+          <control type="spinner" format="string">
+            <formatlabel>30079</formatlabel>
+          </control>
+        </setting>
+        <setting id="backupServer" type="string" label="30016" help="30017">
+          <level>2</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="edit" format="string">
+            <heading>30016</heading>
+          </control>
+        </setting>
+      </group>
+    </category>
+    <category id="guide" label="30050">
+      <group id="1">
         <setting id="guideUrl" type="string" label="30004" help="30005">
           <level>0</level>
-          <default></default>
+          <default/>
           <constraints>
             <allowempty>true</allowempty>
           </constraints>
@@ -56,15 +113,38 @@
             <heading>30004</heading>
           </control>
         </setting>
-        <setting id="backupServer" type="string" label="30016" help="30017">
-          <level>0</level>
-          <default></default>
+        <setting id="guideRefreshHours" type="integer" label="30062" help="30063">
+          <level>2</level>
+          <default>12</default>
           <constraints>
-            <allowempty>true</allowempty>
+            <minimum>1</minimum>
+            <step>1</step>
+            <maximum>24</maximum>
           </constraints>
-          <control type="edit" format="string">
-            <heading>30016</heading>
+          <control type="spinner" format="string">
+            <formatlabel>30079</formatlabel>
           </control>
+        </setting>
+        <setting id="guideDetails" type="integer" label="30064" help="30065">
+          <level>2</level>
+          <default>0</default>
+          <constraints>
+            <options>
+              <option label="30066">0</option>
+              <option label="30067">1</option>
+              <option label="30068">2</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+      </group>
+    </category>
+    <category id="playback" label="30051">
+      <group id="1">
+        <setting id="timeShift" type="boolean" label="30069" help="30070">
+          <level>1</level>
+          <default>true</default>
+          <control type="toggle"/>
         </setting>
         <setting id="liveDelay" type="integer" label="30018" help="30019">
           <level>0</level>
@@ -74,20 +154,94 @@
             <step>1</step>
             <maximum>30</maximum>
           </constraints>
+          <dependencies>
+            <dependency type="visible" setting="timeShift">true</dependency>
+          </dependencies>
           <control type="slider" format="integer">
             <popup>false</popup>
           </control>
         </setting>
+        <setting id="prefetch" type="integer" label="30071" help="30072">
+          <level>2</level>
+          <default>1</default>
+          <constraints>
+            <options>
+              <option label="30073">0</option>
+              <option label="30074">1</option>
+              <option label="30075">2</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="pauseBuffer" type="integer" label="30076" help="30077">
+          <level>2</level>
+          <default>64</default>
+          <constraints>
+            <minimum>16</minimum>
+            <step>16</step>
+            <maximum>256</maximum>
+          </constraints>
+          <control type="spinner" format="string">
+            <formatlabel>30078</formatlabel>
+          </control>
+        </setting>
+        <setting id="hotkeys" type="boolean" label="30082" help="30083">
+          <level>1</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+      </group>
+      <group id="2" label="30053">
         <setting id="resumeArchive" type="boolean" label="30043" help="30044">
           <level>0</level>
           <default>false</default>
           <control type="toggle"/>
         </setting>
+        <setting id="resumeAsk" type="boolean" label="30084" help="30085">
+          <level>1</level>
+          <default>true</default>
+          <dependencies>
+            <dependency type="visible" setting="resumeArchive">true</dependency>
+          </dependencies>
+          <control type="toggle"/>
+        </setting>
+        <setting id="resumeMinMinutes" type="integer" label="30086" help="30087">
+          <level>2</level>
+          <default>1</default>
+          <constraints>
+            <minimum>1</minimum>
+            <step>1</step>
+            <maximum>15</maximum>
+          </constraints>
+          <dependencies>
+            <dependency type="visible" setting="resumeArchive">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string">
+            <formatlabel>30081</formatlabel>
+          </control>
+        </setting>
+        <setting id="resumeKeepDays" type="integer" label="30088" help="30089">
+          <level>2</level>
+          <default>10</default>
+          <constraints>
+            <minimum>1</minimum>
+            <step>1</step>
+            <maximum>30</maximum>
+          </constraints>
+          <dependencies>
+            <dependency type="visible" setting="resumeArchive">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string">
+            <formatlabel>30080</formatlabel>
+          </control>
+        </setting>
       </group>
-      <group id="2" label="30006">
+    </category>
+    <category id="recordings" label="30006">
+      <group id="1">
         <setting id="recordingFolder" type="path" label="30007" help="30008">
           <level>0</level>
-          <default></default>
+          <default/>
           <constraints>
             <allowempty>true</allowempty>
             <writable>true</writable>
@@ -95,6 +249,171 @@
           <control type="button" format="path">
             <heading>30007</heading>
           </control>
+        </setting>
+        <setting id="askDownloadTime" type="boolean" label="30090" help="30091">
+          <level>1</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="downloadWindow" type="boolean" label="30092" help="30093">
+          <level>1</level>
+          <default>false</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="downloadFrom" type="integer" label="30094" help="30093">
+          <level>1</level>
+          <default>2</default>
+          <constraints>
+            <minimum>0</minimum>
+            <step>1</step>
+            <maximum>23</maximum>
+          </constraints>
+          <dependencies>
+            <dependency type="visible" setting="downloadWindow">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string">
+            <formatlabel>30096</formatlabel>
+          </control>
+        </setting>
+        <setting id="downloadTo" type="integer" label="30095" help="30093">
+          <level>1</level>
+          <default>7</default>
+          <constraints>
+            <minimum>0</minimum>
+            <step>1</step>
+            <maximum>23</maximum>
+          </constraints>
+          <dependencies>
+            <dependency type="visible" setting="downloadWindow">true</dependency>
+          </dependencies>
+          <control type="spinner" format="string">
+            <formatlabel>30096</formatlabel>
+          </control>
+        </setting>
+        <setting id="recordingSubfolders" type="integer" label="30097" help="30098">
+          <level>1</level>
+          <default>0</default>
+          <constraints>
+            <options>
+              <option label="30099">0</option>
+              <option label="30100">1</option>
+              <option label="30101">2</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="recordingNaming" type="integer" label="30102" help="30103">
+          <level>2</level>
+          <default>0</default>
+          <constraints>
+            <options>
+              <option label="30104">0</option>
+              <option label="30105">1</option>
+              <option label="30106">2</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="recordingKeepDays" type="integer" label="30107" help="30108">
+          <level>1</level>
+          <default>0</default>
+          <constraints>
+            <minimum label="30109">0</minimum>
+            <step>1</step>
+            <maximum>365</maximum>
+          </constraints>
+          <control type="spinner" format="string">
+            <formatlabel>30080</formatlabel>
+          </control>
+        </setting>
+        <setting id="minFreeSpace" type="integer" label="30110" help="30111">
+          <level>2</level>
+          <default>200</default>
+          <constraints>
+            <minimum>100</minimum>
+            <step>100</step>
+            <maximum>5000</maximum>
+          </constraints>
+          <control type="spinner" format="string">
+            <formatlabel>30078</formatlabel>
+          </control>
+        </setting>
+        <setting id="notifyRecorded" type="boolean" label="30112" help="30113">
+          <level>1</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+      </group>
+    </category>
+    <category id="tools" label="30052">
+      <group id="1">
+        <setting id="toolRefreshPlaylist" type="string" label="30114" help="30115">
+          <level>0</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="button" format="action">
+            <data>NotifyAll(pvr.notoco.tv,refresh_playlist)</data>
+            <close>true</close>
+            <hidevalue>true</hidevalue>
+          </control>
+        </setting>
+        <setting id="toolRefreshGuide" type="string" label="30116" help="30117">
+          <level>0</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="button" format="action">
+            <data>NotifyAll(pvr.notoco.tv,refresh_guide)</data>
+            <close>true</close>
+            <hidevalue>true</hidevalue>
+          </control>
+        </setting>
+        <setting id="toolClearResume" type="string" label="30118" help="30119">
+          <level>0</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="button" format="action">
+            <data>NotifyAll(pvr.notoco.tv,clear_resume)</data>
+            <close>true</close>
+            <hidevalue>true</hidevalue>
+          </control>
+        </setting>
+        <setting id="toolTest" type="string" label="30120" help="30121">
+          <level>0</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="button" format="action">
+            <data>NotifyAll(pvr.notoco.tv,test_connection)</data>
+            <close>true</close>
+            <hidevalue>true</hidevalue>
+          </control>
+        </setting>
+        <setting id="toolStatus" type="string" label="30122" help="30123">
+          <level>0</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="button" format="action">
+            <data>NotifyAll(pvr.notoco.tv,status)</data>
+            <close>true</close>
+            <hidevalue>true</hidevalue>
+          </control>
+        </setting>
+        <setting id="command" type="string" label="30000" help="">
+          <level>4</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="edit" format="string"/>
         </setting>
       </group>
     </category>

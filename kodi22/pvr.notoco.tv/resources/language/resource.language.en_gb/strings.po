@@ -175,3 +175,407 @@ msgstr ""
 msgctxt "#30045"
 msgid "Resume from %s?"
 msgstr ""
+
+msgctxt "#30050"
+msgid "Programme guide"
+msgstr ""
+
+msgctxt "#30051"
+msgid "Playback"
+msgstr ""
+
+msgctxt "#30052"
+msgid "Tools"
+msgstr ""
+
+msgctxt "#30053"
+msgid "Resuming"
+msgstr ""
+
+msgctxt "#30054"
+msgid "Channel groups to show"
+msgstr ""
+
+msgctxt "#30055"
+msgid "Pick the groups of the list whose channels Kodi shows (fewer channels: less memory and a faster guide). Channels without a group are always shown."
+msgstr ""
+
+msgctxt "#30056"
+msgid "Channel numbers"
+msgstr ""
+
+msgctxt "#30057"
+msgid "The numbers of the list (tvg-chno) or 1, 2, 3… in the order of the shown channels."
+msgstr ""
+
+msgctxt "#30058"
+msgid "From the list"
+msgstr ""
+
+msgctxt "#30059"
+msgid "In order"
+msgstr ""
+
+msgctxt "#30060"
+msgid "Refresh the channel list every"
+msgstr ""
+
+msgctxt "#30061"
+msgid "The list is read again this often (not while a channel plays: the provider allows one connection)."
+msgstr ""
+
+msgctxt "#30062"
+msgid "Refresh the guide every"
+msgstr ""
+
+msgctxt "#30063"
+msgid "The guide is downloaded again this often; Kodi gets only the channels whose programmes changed."
+msgstr ""
+
+msgctxt "#30064"
+msgid "Guide details"
+msgstr ""
+
+msgctxt "#30065"
+msgid "Less detail takes less memory: without the cast, or only titles, genres and episode numbers (no descriptions or pictures)."
+msgstr ""
+
+msgctxt "#30066"
+msgid "All"
+msgstr ""
+
+msgctxt "#30067"
+msgid "Without the cast"
+msgstr ""
+
+msgctxt "#30068"
+msgid "Titles only"
+msgstr ""
+
+msgctxt "#30069"
+msgid "Time shift (pause and rewind live TV)"
+msgstr ""
+
+msgctxt "#30070"
+msgid "Live TV plays from the archive a few seconds behind the broadcast. Off: the plain live stream (less memory, no rewind)."
+msgstr ""
+
+msgctxt "#30071"
+msgid "Download ahead"
+msgstr ""
+
+msgctxt "#30072"
+msgid "Segments downloaded ahead of the picture (about 5 MB each): more is steadier on a weak connection, less takes less memory."
+msgstr ""
+
+msgctxt "#30073"
+msgid "Small (less memory)"
+msgstr ""
+
+msgctxt "#30074"
+msgid "Normal"
+msgstr ""
+
+msgctxt "#30075"
+msgid "Large (steadier)"
+msgstr ""
+
+msgctxt "#30076"
+msgid "Pause buffer of channels without an archive"
+msgstr ""
+
+msgctxt "#30077"
+msgid "A paused channel without an archive keeps downloading up to this much (64 MB: about a minute)."
+msgstr ""
+
+msgctxt "#30078"
+msgid "{0:d} MB"
+msgstr ""
+
+msgctxt "#30079"
+msgid "{0:d} h"
+msgstr ""
+
+msgctxt "#30080"
+msgid "{0:d} days"
+msgstr ""
+
+msgctxt "#30081"
+msgid "{0:d} min"
+msgstr ""
+
+msgctxt "#30082"
+msgid "|<< and >>| keys in live TV"
+msgstr ""
+
+msgctxt "#30083"
+msgid "|<< plays the running programme from its start, >>| goes back to the broadcast. Off: Kodi's own keys."
+msgstr ""
+
+msgctxt "#30084"
+msgid "Ask before resuming"
+msgstr ""
+
+msgctxt "#30085"
+msgid "Off: a programme plays on from where it stopped without asking."
+msgstr ""
+
+msgctxt "#30086"
+msgid "Remember from"
+msgstr ""
+
+msgctxt "#30087"
+msgid "A programme watched for less than this starts from its beginning next time."
+msgstr ""
+
+msgctxt "#30088"
+msgid "Keep positions for"
+msgstr ""
+
+msgctxt "#30089"
+msgid "Positions older than this are forgotten."
+msgstr ""
+
+msgctxt "#30090"
+msgid "Ask when to download"
+msgstr ""
+
+msgctxt "#30091"
+msgid "A new recording asks when to download it. Off: as soon as the programme is in the archive (or at the download hours)."
+msgstr ""
+
+msgctxt "#30092"
+msgid "Download only at set hours"
+msgstr ""
+
+msgctxt "#30093"
+msgid "Recordings without a time of their own download only between these hours (for example at night)."
+msgstr ""
+
+msgctxt "#30094"
+msgid "From"
+msgstr ""
+
+msgctxt "#30095"
+msgid "To"
+msgstr ""
+
+msgctxt "#30096"
+msgid "{0:d}:00"
+msgstr ""
+
+msgctxt "#30097"
+msgid "Subfolders"
+msgstr ""
+
+msgctxt "#30098"
+msgid "Recordings go into a folder of their channel or their title (series)."
+msgstr ""
+
+msgctxt "#30099"
+msgid "None"
+msgstr ""
+
+msgctxt "#30100"
+msgid "Per channel"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Per title"
+msgstr ""
+
+msgctxt "#30102"
+msgid "File name"
+msgstr ""
+
+msgctxt "#30103"
+msgid "How the recording files are named."
+msgstr ""
+
+msgctxt "#30104"
+msgid "Title - episode (channel) date"
+msgstr ""
+
+msgctxt "#30105"
+msgid "Title - episode date"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Date title - episode"
+msgstr ""
+
+msgctxt "#30107"
+msgid "Delete recordings older than"
+msgstr ""
+
+msgctxt "#30108"
+msgid "Recordings (and their files) older than this are deleted."
+msgstr ""
+
+msgctxt "#30109"
+msgid "Never"
+msgstr ""
+
+msgctxt "#30110"
+msgid "Keep free on the disk"
+msgstr ""
+
+msgctxt "#30111"
+msgid "A recording that would leave less free space is not downloaded."
+msgstr ""
+
+msgctxt "#30112"
+msgid "Notify when a recording is ready"
+msgstr ""
+
+msgctxt "#30113"
+msgid "A notification when a recording has been downloaded (errors are always shown)."
+msgstr ""
+
+msgctxt "#30114"
+msgid "Refresh the channel list now"
+msgstr ""
+
+msgctxt "#30115"
+msgid "Reads the channel list again (after playback stops: one connection)."
+msgstr ""
+
+msgctxt "#30116"
+msgid "Download the guide now"
+msgstr ""
+
+msgctxt "#30117"
+msgid "Downloads the guide again, without the saved copy."
+msgstr ""
+
+msgctxt "#30118"
+msgid "Clear resume positions"
+msgstr ""
+
+msgctxt "#30119"
+msgid "Forgets where every archive programme stopped."
+msgstr ""
+
+msgctxt "#30120"
+msgid "Connection test"
+msgstr ""
+
+msgctxt "#30121"
+msgid "Measures the provider's answers: the live and archive playlists and one segment (only while nothing plays)."
+msgstr ""
+
+msgctxt "#30122"
+msgid "Add-on status"
+msgstr ""
+
+msgctxt "#30123"
+msgid "Channels, guide, server, recordings, memory and the last slow channel starts."
+msgstr ""
+
+msgctxt "#30124"
+msgid "Channel list: %d channels"
+msgstr ""
+
+msgctxt "#30125"
+msgid "The channel list could not be read"
+msgstr ""
+
+msgctxt "#30126"
+msgid "The channel list is read after playback stops (one connection)"
+msgstr ""
+
+msgctxt "#30127"
+msgid "Guide: %zu programmes, %zu channels changed"
+msgstr ""
+
+msgctxt "#30128"
+msgid "The guide could not be downloaded"
+msgstr ""
+
+msgctxt "#30129"
+msgid "Stop playback first: the provider allows one connection."
+msgstr ""
+
+msgctxt "#30130"
+msgid "Clear all resume positions?"
+msgstr ""
+
+msgctxt "#30131"
+msgid "Resume positions cleared"
+msgstr ""
+
+msgctxt "#30132"
+msgid "Resumed from %s"
+msgstr ""
+
+msgctxt "#30134"
+msgid "The channel list has no groups."
+msgstr ""
+
+msgctxt "#30135"
+msgid "Channels: %zu shown of %zu, groups: %zu"
+msgstr ""
+
+msgctxt "#30136"
+msgid "Guide: %zu channels, %zu programmes, read %s (%zu changed)"
+msgstr ""
+
+msgctxt "#30137"
+msgid "Guide file downloaded: %s"
+msgstr ""
+
+msgctxt "#30138"
+msgid "Server: %s"
+msgstr ""
+
+msgctxt "#30139"
+msgid "Playing: %s"
+msgstr ""
+
+msgctxt "#30140"
+msgid "none"
+msgstr ""
+
+msgctxt "#30141"
+msgid "Recordings: %zu, timers: %zu, next download: %s"
+msgstr ""
+
+msgctxt "#30142"
+msgid "Kodi's memory: %lld MB (heap %lld MB)"
+msgstr ""
+
+msgctxt "#30143"
+msgid "Slow channel starts (over 1 s):"
+msgstr ""
+
+msgctxt "#30145"
+msgid "Channel: %s"
+msgstr ""
+
+msgctxt "#30146"
+msgid "Live playlist: %d ms"
+msgstr ""
+
+msgctxt "#30147"
+msgid "Archive playlist: %d ms"
+msgstr ""
+
+msgctxt "#30148"
+msgid "Segment: first data %d ms, whole %d ms (%.1f MB, %.0f Mbit/s)"
+msgstr ""
+
+msgctxt "#30149"
+msgid "failed"
+msgstr ""
+
+msgctxt "#30150"
+msgid "No channel with an archive."
+msgstr ""
+
+msgctxt "#30151"
+msgid "Backup server: %s"
+msgstr ""
+
+msgctxt "#30152"
+msgid "%s  %s: playlist %d ms, segment %d ms"
+msgstr ""

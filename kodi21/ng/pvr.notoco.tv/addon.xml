@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addon
   id="pvr.notoco.tv"
-  version="1.1.9~ng"
+  version="1.5.0~ng"
   name="Notoco TV"
   provider-name="notoco">
   <requires>
@@ -17,7 +17,7 @@
   </requires>
   <extension
     point="kodi.pvrclient"
-    library_linux="pvr.notoco.tv.so.1.1.9"/>
+    library_linux="pvr.notoco.tv.so.1.5.0"/>
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
     <platform>linux</platform>
@@ -26,7 +26,19 @@
     <summary lang="pl_PL">Klient TV dla listy IPTV z serwera Flussonic</summary>
     <description lang="en_GB">Live TV, a seekable archive and recordings from the archive. The add-on reads the streams itself, so a channel switch takes a fraction of a second.</description>
     <description lang="pl_PL">Telewizja na żywo, archiwum z przewijaniem i nagrania z archiwum. Dodatek sam czyta strumienie, więc zmiana kanału trwa ułamek sekundy.</description>
-    <news>1.1.9
+    <news>1.5.0
+- Ustawienia działają od razu, bez restartu dodatku (poza przełącznikiem grup kanałów)
+- Nowe kategorie: Przewodnik, Odtwarzanie, Narzędzia
+- Wybór grup kanałów do pokazania, numeracja kanałów, czas odświeżania listy i przewodnika
+- Szczegóły przewodnika: pełne, bez obsady albo tylko tytuły (mniej pamięci)
+- Przesunięcie czasu można wyłączyć; zapas segmentów i bufor pauzy do wyboru
+- Klawisze |&lt;&lt; i &gt;&gt;| można wyłączyć
+- Wznawianie: bez pytania, próg minut i czas pamiętania pozycji
+- Nagrania: pobieranie w wybranych godzinach, podfoldery, nazwa pliku, automatyczne usuwanie starych, zapas miejsca, powiadomienia
+- Narzędzia: odśwież listę, pobierz przewodnik, wyczyść wznawianie, test połączenia, stan dodatku
+- Nowa ikona
+
+1.1.9
 - Wolne włączenie kanału (ponad 1 s) zapisuje w logu czas odpowiedzi serwera
 
 1.1.8
