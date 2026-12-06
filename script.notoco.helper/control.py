@@ -24,7 +24,7 @@ SDR_ADJUSTMENT = {'gammaRed': 1.9, 'gammaGreen': 1.9, 'gammaBlue': 1.9, 'saturat
 icon = xbmcaddon.Addon().getAddonInfo('icon')
 
 _hyperion_conn = None
-_hyperion_lock = threading.Lock()  # one connection, the fade in runs in its own thread
+_hyperion_lock = threading.Lock()  # one connection at a time
 
 def _hyperion_request(data, notify=True):
     with _hyperion_lock:
@@ -64,42 +64,6 @@ def _get_bright():
         bright = 50
     return max(0, min(100, bright))
 
-# a video started from the menu: the LEDs brighten from black up to the brightness of the settings
-FADE_IN_SECONDS = 4.0
-FADE_IN_STEPS = 40
-
-def _set_brightness(brightness):
-    _hyperion_request({"command": "adjustment", "adjustment": {"brightness": brightness}, "tan": 1}, notify=False)
-
-def ambilight_fade_start():
-    if get_setting('state') == 'true':
-        _set_brightness(0)
-
-FADE_IN_WAIT_SECONDS = 10.0
-
-def _wait_for_picture(monitor, player):
-    # AV started comes about a second before the picture: wait for the time of the video to move
-    try:
-        start = player.getTime()
-        for _ in range(int(FADE_IN_WAIT_SECONDS / 0.1)):
-            if monitor.waitForAbort(0.1):
-                return False
-            if player.getTime() - start >= 0.2:
-                return True
-    except RuntimeError:  # not playing any more
-        return False
-    return True
-
-def ambilight_fade_in(monitor, player):
-    if get_setting('state') != 'true' or not _wait_for_picture(monitor, player):
-        _set_brightness(_get_bright())
-        return
-    bright = _get_bright()
-    for step in range(1, FADE_IN_STEPS + 1):
-        _set_brightness(round(bright * (step / FADE_IN_STEPS) ** 3))  # slow at first: the eye sees the low ones most
-        if step < FADE_IN_STEPS and monitor.waitForAbort(FADE_IN_SECONDS / FADE_IN_STEPS):
-            return
-
 def ambilight_turn_off():
     data = {"command":"componentstate", "componentstate":{"component": "LEDDEVICE", "state": False }, "tan":1}
     if _hyperion_request(data) is not None:
@@ -134,16 +98,6 @@ def ambilight_restore():
 # CoreELEC canary feeds only the playback: without any input Hyperion lets the LEDs show the last scene / white
 # for a moment at the next start - a permanent black below every input instead
 IDLE_PRIORITY = 250
-
-# a paused video: black above the picture of Kodi (smoothing of Hyperion makes it a short fade)
-PAUSE_PRIORITY = 50
-
-def ambilight_pause(paused):
-    if paused:
-        data = {"command": "color", "color": [0, 0, 0], "priority": PAUSE_PRIORITY, "origin": "notoco helper pause", "tan": 1}
-    else:
-        data = {"command": "clear", "priority": PAUSE_PRIORITY, "tan": 1}
-    _hyperion_request(data, notify=False)
 
 def ambilight_idle_black():
     data = {"command": "color", "color": [0, 0, 0], "priority": IDLE_PRIORITY, "origin": "notoco helper idle", "tan": 1}

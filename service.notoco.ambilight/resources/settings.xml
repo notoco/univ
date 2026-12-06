@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings>
+    <setting id="overlays" type="bool" default="false" label="Napisy i menu Kodi w podświetleniu"/>
+</settings>
