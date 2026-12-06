@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="service.notoco.ambilight" name="notoco ambilight" version="1.0.0" provider-name="notoco">
+<addon id="service.notoco.ambilight" name="notoco ambilight" version="1.1.0" provider-name="notoco">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -8,10 +8,10 @@
     <extension point="xbmc.addon.metadata">
         <platform>all</platform>
         <summary lang="en">Obraz Kodi dla Hyperiona (CoreELEC canary)</summary>
-        <description lang="en">Zastępuje feeder service.hyperion.canary: sam obraz bez napisów i menu, częstotliwość jak w filmie, płynne rozjaśnienie na starcie, czerń w pauzie.</description>
+        <description lang="en">Zastępuje feeder service.hyperion.canary: sam obraz bez napisów i menu, częstotliwość jak w filmie, płynne rozjaśnienie na starcie i po pauzie, czerń w pauzie, wygaszanie po zatrzymaniu.</description>
     </extension>
 </addon>
-<addon id="script.notoco.helper" name="pomocnik notoco" version="3.7.0" provider-name="notoco">
+<addon id="script.notoco.helper" name="pomocnik notoco" version="3.8.0" provider-name="notoco">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>

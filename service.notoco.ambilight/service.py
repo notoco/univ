@@ -1,7 +1,8 @@
 """Kodi picture feed for Hyperion on CoreELEC canary.
 
 Replaces the feeder of service.hyperion.canary: video only (no subtitles/OSD) by default, the
-capture rate follows the video, a fade-in from the first picture and black while paused.
+capture rate follows the video, a fade-in from the first picture and after a pause, black while
+paused and a fade-out at the stop.
 Needs the canary Kodi (RenderCapture of the Amlogic video layer) and its hyperiond.
 """
 
@@ -14,16 +15,22 @@ import time
 
 import xbmc
 import xbmcaddon
+import xbmcgui
 
 CANARY_ID = 'service.hyperion.canary'
 # the flatbuffers runtime and the hyperionnet schema come with the canary add-on
 sys.path.insert(0, '/usr/share/kodi/addons/%s/resources/lib' % CANARY_ID)
 
-import flatbuffers  # noqa: E402
-from hyperionnet import Image, RawImage, Register, Request  # noqa: E402
-from hyperionnet.Command import Command  # noqa: E402
-from hyperionnet.ImageType import ImageType  # noqa: E402
-from hyperionnet.Reply import Reply  # noqa: E402
+try:
+    import flatbuffers
+    from hyperionnet import Image, RawImage, Register, Request
+    from hyperionnet.Command import Command
+    from hyperionnet.ImageType import ImageType
+    from hyperionnet.Reply import Reply
+    IMPORT_ERROR = ''
+except ImportError as error:
+    # a canary update moved them: the canary feeder takes over again
+    IMPORT_ERROR = str(error)
 
 ADDON_ID = 'service.notoco.ambilight'
 HYPERIOND_ADDRESS = ('127.0.0.1', 19400)
@@ -41,11 +48,17 @@ RECONNECT_INTERVAL = 1.0
 FADE_IN_SECONDS = 4.0
 # the fade waits for the playback time to move, so a still first frame stays dark
 FADE_WAIT_SECONDS = 10.0
+RESUME_FADE_SECONDS = 1.0
+FADE_OUT_SECONDS = 1.0
 BLACK = bytes(CAPTURE_WIDTH * CAPTURE_HEIGHT * 3)
 
 
 def log(message: str, level: int = xbmc.LOGINFO) -> None:
     xbmc.log('%s: %s' % (ADDON_ID, message), level)
+
+
+def scaled(rgb: bytes | bytearray, factor: float) -> bytes | bytearray:
+    return rgb.translate(bytes(round(value * factor) for value in range(256)))
 
 
 def capture_rate() -> float:
@@ -65,6 +78,7 @@ class Player(xbmc.Player):
         super().__init__()
         self.from_menu = True  # a start from the menu fades in, a change of the TV channel does not
         self.fade_pending = False
+        self.resume_fade = False
         self.av_started = False
         self.paused = False
         self.rate = DEFAULT_RATE
@@ -84,45 +98,51 @@ class Player(xbmc.Player):
         self.paused = True
 
     def onPlayBackResumed(self) -> None:
+        if self.paused:
+            self.resume_fade = True
         self.paused = False
 
     def onPlayBackStopped(self) -> None:
         self.paused = False
         self.from_menu = True
         self.fade_pending = False
+        self.resume_fade = False
 
     onPlayBackEnded = onPlayBackError = onPlayBackStopped
 
 
 class Fade:
-    def __init__(self) -> None:
-        self.started: float | None = None
-        self.waiting_since = 0.0
-        self.start_time = 0.0
+    """A brightness ramp 0..1; with a player it starts once the playback time moves."""
 
-    def arm(self, player: Player) -> None:
-        self.started = None
+    def __init__(self, seconds: float, exponent: float, player: Player | None = None) -> None:
+        self.seconds = seconds
+        self.exponent = exponent
+        self.player = player
         self.waiting_since = time.monotonic()
-        try:
-            self.start_time = player.getTime()
-        except RuntimeError:
-            self.start_time = 0.0
+        self.started: float | None = None if player is not None else self.waiting_since
+        self.start_time = 0.0
+        if player is not None:
+            try:
+                self.start_time = player.getTime()
+            except RuntimeError:
+                pass
 
-    def factor(self, player: Player) -> float | None:
+    def factor(self) -> float | None:
         """Brightness factor 0..1, or None when the fade is over."""
         now = time.monotonic()
         if self.started is None:
             try:
-                moved = player.getTime() - self.start_time >= 0.2
+                moved = self.player is None or self.player.getTime() - self.start_time >= 0.2
             except RuntimeError:
                 moved = False
             if not moved and now - self.waiting_since < FADE_WAIT_SECONDS:
                 return 0.0
             self.started = now
-        progress = (now - self.started) / FADE_IN_SECONDS
+        progress = (now - self.started) / self.seconds
         if progress >= 1:
             return None
-        return progress ** 3
+        # slow at first: the eye sees the low ones most
+        return progress ** self.exponent
 
 
 class Feeder(xbmc.Monitor):
@@ -139,6 +159,8 @@ class Feeder(xbmc.Monitor):
         self.error: bytes | None = None
         self.fed_at = 0.0
         self.connect_at = 0.0
+        self.last_rgb: bytes | bytearray | None = None
+        self.fade_out_started: float | None = None
         self.onSettingsChanged()
 
     def onSettingsChanged(self) -> None:
@@ -268,18 +290,24 @@ class Feeder(xbmc.Monitor):
             if not player.av_started:
                 return BLACK
             player.fade_pending = False
-            self.fade = Fade()
-            self.fade.arm(player)
+            self.fade = Fade(FADE_IN_SECONDS, 3, player)
         if player.paused:
+            self.last_rgb = None
             return BLACK
+        if player.resume_fade:
+            player.resume_fade = False
+            if self.fade is None:
+                self.fade = Fade(RESUME_FADE_SECONDS, 2)
         rgb = self.grab()
-        if rgb is None or self.fade is None:
-            return rgb
-        factor = self.fade.factor(player)
-        if factor is None:
-            self.fade = None
-            return rgb
-        return rgb.translate(bytes(round(value * factor) for value in range(256)))
+        if rgb is not None and self.fade is not None:
+            factor = self.fade.factor()
+            if factor is None:
+                self.fade = None
+            else:
+                rgb = scaled(rgb, factor)
+        if rgb is not None:
+            self.last_rgb = rgb
+        return rgb
 
     def feed_once(self) -> None:
         rgb = self.picture()
@@ -293,14 +321,31 @@ class Feeder(xbmc.Monitor):
         if self.image(rgb):
             self.fed_at = now
 
+    def fading_out(self) -> bool:
+        """After the playback: the last picture fades to black, then hyperiond drops our priority."""
+        last_rgb = self.last_rgb
+        if last_rgb is None or self.sock is None:
+            return False
+        now = time.monotonic()
+        if self.fade_out_started is None:
+            self.fade_out_started = now
+        progress = (now - self.fade_out_started) / FADE_OUT_SECONDS
+        if progress < 1 and self.image(scaled(last_rgb, (1 - progress) ** 2)):
+            return True
+        self.last_rgb = None
+        return False
+
     def run(self) -> None:
         while not self.abortRequested():
             started = time.monotonic()
             if not self.feeding():
                 self.capture = None
                 self.fade = None
-                self.disconnect()
+                if not self.fading_out():
+                    self.fade_out_started = None
+                    self.disconnect()
             elif self.connect():
+                self.fade_out_started = None
                 self.feed_once()
             else:
                 self.capture = None
@@ -321,10 +366,17 @@ def set_canary_feed(value: int) -> None:
 
 
 if __name__ == '__main__':
-    # one feeder at a time: the canary one goes back to playback-only when this add-on is disabled
-    set_canary_feed(0)
-    try:
-        Feeder().run()
-    finally:
-        if not xbmc.getCondVisibility('System.AddonIsEnabled(%s)' % ADDON_ID):
-            set_canary_feed(1)
+    if IMPORT_ERROR:
+        log('the canary feed libraries are missing (%s), the canary feeder stays on' % IMPORT_ERROR,
+            xbmc.LOGERROR)
+        set_canary_feed(1)
+        xbmcgui.Dialog().notification('notoco ambilight', 'Brak bibliotek canary - podświetlenie z feedera canary',
+                                      xbmcgui.NOTIFICATION_WARNING)
+    else:
+        # one feeder at a time: the canary one goes back to playback-only when this add-on is disabled
+        set_canary_feed(0)
+        try:
+            Feeder().run()
+        finally:
+            if not xbmc.getCondVisibility('System.AddonIsEnabled(%s)' % ADDON_ID):
+                set_canary_feed(1)

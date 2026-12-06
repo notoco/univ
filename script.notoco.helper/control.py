@@ -5,6 +5,7 @@ import xbmc
 import json
 import http.client
 import threading
+import time
 
 
 headers = {
@@ -15,11 +16,6 @@ HYPERION_PORT = 8090
 HYPERION_TIMEOUT = 2
 # Hyperion.NG of CoreELEC canary (Kodi feeds the picture) is its own add-on
 HYPERION_ADDONS = ('service.hyperion.canary', 'service.hyperion.ng')
-HYPERION_DB = '/storage/.kodi/userdata/addon_data/%s/db/hyperion.db'
-# Hyperion grabs an HDR picture before the HDR -> SDR conversion of the box (pale and dark), its own adjustment then
-HDR_ADJUSTMENT = {'gammaRed': 3.5, 'gammaGreen': 3.5, 'gammaBlue': 3.5, 'saturationGain': 1.6, 'brightnessGain': 2.0}
-# the saved calibration, if it can not be read from the database of Hyperion
-SDR_ADJUSTMENT = {'gammaRed': 1.9, 'gammaGreen': 1.9, 'gammaBlue': 1.9, 'saturationGain': 1.15, 'brightnessGain': 1.0}
 
 icon = xbmcaddon.Addon().getAddonInfo('icon')
 
@@ -91,8 +87,7 @@ def ambilight_restore():
         ambilight_turn_on()
     else:
         ambilight_turn_off()
-    data = {"command":"adjustment", "adjustment":{"brightness": _get_bright() }, "tan":1}
-    _hyperion_request(data)
+    apply_bright(target_bright(), notify=True)
     ambilight_idle_black()
 
 # CoreELEC canary feeds only the playback: without any input Hyperion lets the LEDs show the last scene / white
@@ -103,19 +98,55 @@ def ambilight_idle_black():
     data = {"command": "color", "color": [0, 0, 0], "priority": IDLE_PRIORITY, "origin": "notoco helper idle", "tan": 1}
     _hyperion_request(data, notify=False)
 
-def ambilight_bright_up():
-    bright = min(_get_bright() + 10, 100)
+def _minutes(value, default):
+    try:
+        hours, minutes = value.split(':')
+        return int(hours) * 60 + int(minutes)
+    except ValueError:
+        return default
+
+def night_active():
+    if get_setting('night') != 'true':
+        return False
+    start = _minutes(get_setting('night_start'), 23 * 60)
+    end = _minutes(get_setting('night_end'), 7 * 60)
+    now = time.localtime()
+    minute = now.tm_hour * 60 + now.tm_min
+    if start <= end:
+        return start <= minute < end
+    return minute >= start or minute < end
+
+def _effective_bright(bright):
+    # at night the brightness of the settings scaled down by the night percentage
+    if not night_active():
+        return bright
+    try:
+        night = int(get_setting('night_bright'))
+    except ValueError:
+        night = 50
+    return round(bright * night / 100)
+
+def target_bright():
+    return _effective_bright(_get_bright())
+
+def apply_bright(bright, notify=False):
     data = {"command":"adjustment", "adjustment":{"brightness": bright }, "tan":1}
-    if _hyperion_request(data) is not None:
+    return _hyperion_request(data, notify) is not None
+
+def _bright_text(bright):
+    effective = _effective_bright(bright)
+    return str(bright) + ("" if effective == bright else " (noc: %d)" % effective)
+
+def _change_bright(bright, text):
+    if apply_bright(_effective_bright(bright), notify=True):
         set_setting('bright', str(bright))
-        send_notification("Ambilight", "Jasność: "+str(bright))
+        send_notification("Ambilight", text + _bright_text(bright))
+
+def ambilight_bright_up():
+    _change_bright(min(_get_bright() + 10, 100), "Jasność: ")
 
 def ambilight_bright_down():
-    bright = max(_get_bright() - 10, 0)
-    data = {"command":"adjustment", "adjustment":{"brightness": bright }, "tan":1}
-    if _hyperion_request(data) is not None:
-        set_setting('bright', str(bright))
-        send_notification("Ambilight", "Jasność: "+str(bright))
+    _change_bright(max(_get_bright() - 10, 0), "Jasność: ")
 
 def ambilight_set_brightness(percentage):
     try:
@@ -126,35 +157,11 @@ def ambilight_set_brightness(percentage):
     if not (0 <= bright <= 100):
         send_notification("Ambilight", "Nieprawidłowa wartość jasności. Zakres 0-100.")
         return
-
-    data = {"command":"adjustment", "adjustment":{"brightness": bright }, "tan":1}
-    if _hyperion_request(data) is not None:
-        set_setting('bright', str(bright))
-        send_notification("Ambilight", "Jasność ustawiona na: "+str(bright)+"%")
+    _change_bright(bright, "Jasność ustawiona na: ")
 
 def hyperion_addon():
     return next((addon for addon in HYPERION_ADDONS if xbmc.getCondVisibility('System.AddonIsEnabled(%s)' % addon)),
                 HYPERION_ADDONS[-1])
-
-def _saved_adjustment():
-    import sqlite3
-    try:
-        db = sqlite3.connect('file:%s?mode=ro' % (HYPERION_DB % hyperion_addon()), uri=True, timeout=2)
-        try:
-            row = db.execute("SELECT config FROM settings WHERE type = 'color' AND hyperion_inst = 0").fetchone()
-        finally:
-            db.close()
-        adjustment = json.loads(row[0])['channelAdjustment'][0]
-        return {key: adjustment[key] for key in HDR_ADJUSTMENT}
-    except Exception as exc:
-        xbmc.log('[script.notoco.helper] Hyperion adjustment not read: %s' % exc, xbmc.LOGWARNING)
-        return SDR_ADJUSTMENT
-
-def ambilight_hdr(hdr):
-    # off when Hyperion already gets an SDR picture (e.g. CoreELEC canary: Kodi sends the picture itself)
-    adjustment = HDR_ADJUSTMENT if hdr and get_setting('hdr_fix') != 'false' else _saved_adjustment()
-    data = {"command":"adjustment", "adjustment": adjustment, "tan":1}
-    return _hyperion_request(data) is not None
 
 def cpu():
     send_notification("", "[B]CPU:[/B] $INFO[System.CPUUsage] [CR][B]Temperatura:[/B] $INFO[System.CPUTemperature]   [B]RAM:[/B] $INFO[System.memory(used.percent)] [B]Up:[/B] $INFO[System.Uptime]")

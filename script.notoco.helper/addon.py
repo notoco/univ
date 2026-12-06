@@ -41,5 +41,5 @@ if __name__ == '__main__':
         xbmc.executeJSONRPC('{"jsonrpc":"2.0","method":"Addons.SetAddonEnabled","id":7,"params":{"addonid": "%s","enabled":false}}' % addon)
         time.sleep(2)
         xbmc.executeJSONRPC('{"jsonrpc":"2.0","method":"Addons.SetAddonEnabled","id":7,"params":{"addonid": "%s","enabled":true}}' % addon)
-        # the service sets the state, the brightness and HDR again when Hyperion is up
+        # the service sets the state and the brightness again when Hyperion is up
         xbmc.executebuiltin('NotifyAll(script.notoco.helper,amb_restore)')

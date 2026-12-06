@@ -20,30 +20,33 @@ class AmbilightMonitor(xbmc.Monitor):
             self.restore = True
 
 
-class HdrPlayer(xbmc.Player):
-    hdr = None  # unknown: Hyperion keeps its adjustment over a restart of Kodi
-
-    def set_hdr(self, hdr):
-        if hdr != self.hdr and control.ambilight_hdr(hdr):
-            self.hdr = hdr
-
-    def onAVStarted(self):
-        self.set_hdr(bool(xbmc.getInfoLabel('VideoPlayer.HdrType')))
-
-    def onPlayBackStopped(self):
-        self.set_hdr(False)
-
-    onPlayBackEnded = onPlayBackError = onPlayBackStopped
-
+# a change between day and night: the LEDs go to the other brightness slowly, not in one step in a film
+NIGHT_STEP = 2
 
 monitor = AmbilightMonitor()
-player = HdrPlayer()
+applied = None
+night = None
+ramping = False
 while not monitor.abortRequested():
     if monitor.restore and control.hyperion_ready():
         monitor.restore = False
         control.ambilight_restore()
-        player.hdr = None
-        if player.isPlayingVideo():
-            player.onAVStarted()
+        applied = control.target_bright()
+        night = control.night_active()
+        ramping = False
+    elif applied is not None:
+        target = control.target_bright()
+        now_night = control.night_active()
+        if now_night != night:
+            night = now_night
+            ramping = True
+        if not ramping:
+            applied = target  # a change of the settings or the buttons, they set it themselves
+        elif applied != target:
+            step = max(-NIGHT_STEP, min(NIGHT_STEP, target - applied))
+            if control.apply_bright(applied + step):
+                applied += step
+        else:
+            ramping = False
     if monitor.waitForAbort(2):
         break
