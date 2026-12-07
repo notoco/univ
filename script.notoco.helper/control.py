@@ -16,6 +16,13 @@ HYPERION_PORT = 8090
 HYPERION_TIMEOUT = 2
 # Hyperion.NG of CoreELEC canary (Kodi feeds the picture) is its own add-on
 HYPERION_ADDONS = ('service.hyperion.canary', 'service.hyperion.ng')
+HYPERION_DB = '/storage/.kodi/userdata/addon_data/%s/db/hyperion.db'
+# the Amlogic grabber (no Kodi feed) takes an HDR picture before the HDR -> SDR conversion of the box (pale and dark)
+HDR_ADJUSTMENT = {'gammaRed': 3.5, 'gammaGreen': 3.5, 'gammaBlue': 3.5, 'saturationGain': 1.6, 'brightnessGain': 2.0}
+# the saved calibration, if it can not be read from the database of Hyperion
+SDR_ADJUSTMENT = {'gammaRed': 1.75, 'gammaGreen': 1.75, 'gammaBlue': 1.75, 'saturationGain': 1.15, 'brightnessGain': 1.0}
+# service.notoco.ambilight feeds the picture of Kodi on CoreELEC canary and fades it itself
+FEEDER_ADDON = 'service.notoco.ambilight'
 
 icon = xbmcaddon.Addon().getAddonInfo('icon')
 
@@ -59,6 +66,77 @@ def _get_bright():
     except ValueError:
         bright = 50
     return max(0, min(100, bright))
+
+def own_feeder():
+    # the feeder works only with the Kodi of CoreELEC canary, on a nightly it stays idle
+    return all(xbmc.getCondVisibility('System.AddonIsEnabled(%s)' % addon) for addon in (FEEDER_ADDON, HYPERION_ADDONS[0]))
+
+# without the own feeder (CoreELEC nightly, Amlogic grabber) the helper does the fades, the pause and the menus
+FADE_IN_SECONDS = 4.0
+FADE_IN_STEPS = 40
+FADE_IN_WAIT_SECONDS = 10.0
+
+def ambilight_fade_start():
+    if get_setting('state') == 'true':
+        apply_bright(0)
+
+def _wait_for_picture(monitor, player):
+    # AV started comes about a second before the picture: wait for the time of the video to move
+    try:
+        start = player.getTime()
+        for _ in range(int(FADE_IN_WAIT_SECONDS / 0.1)):
+            if monitor.waitForAbort(0.1):
+                return False
+            if player.getTime() - start >= 0.2:
+                return True
+    except RuntimeError:  # not playing any more
+        return False
+    return True
+
+def ambilight_fade_in(monitor, player):
+    if get_setting('state') != 'true' or not _wait_for_picture(monitor, player):
+        apply_bright(target_bright())
+        return
+    for step in range(1, FADE_IN_STEPS + 1):
+        # slow at first: the eye sees the low ones most
+        apply_bright(round(target_bright() * (step / FADE_IN_STEPS) ** 3))
+        if step < FADE_IN_STEPS and monitor.waitForAbort(FADE_IN_SECONDS / FADE_IN_STEPS):
+            return
+
+# a paused video: black above the grabber (smoothing of Hyperion makes it a short fade)
+PAUSE_PRIORITY = 50
+
+def ambilight_pause(paused):
+    if paused:
+        data = {"command": "color", "color": [0, 0, 0], "priority": PAUSE_PRIORITY, "origin": "notoco helper pause", "tan": 1}
+    else:
+        data = {"command": "clear", "priority": PAUSE_PRIORITY, "tan": 1}
+    _hyperion_request(data, notify=False)
+
+def ambilight_grabber(enabled):
+    # the Amlogic grabber also takes the menus: on only while a video plays, the idle black shows otherwise
+    data = {"command": "componentstate", "componentstate": {"component": "GRABBER", "state": enabled}, "tan": 1}
+    _hyperion_request(data, notify=False)
+
+def _saved_adjustment():
+    import sqlite3
+    try:
+        db = sqlite3.connect('file:%s?mode=ro' % (HYPERION_DB % hyperion_addon()), uri=True, timeout=2)
+        try:
+            row = db.execute("SELECT config FROM settings WHERE type = 'color' AND hyperion_inst = 0").fetchone()
+        finally:
+            db.close()
+        adjustment = json.loads(row[0])['channelAdjustment'][0]
+        return {key: adjustment[key] for key in HDR_ADJUSTMENT}
+    except Exception as exc:
+        xbmc.log('[script.notoco.helper] Hyperion adjustment not read: %s' % exc, xbmc.LOGWARNING)
+        return SDR_ADJUSTMENT
+
+def ambilight_hdr(hdr):
+    # the HDR correction only for the Amlogic grabber, a Kodi feed is already SDR
+    adjustment = HDR_ADJUSTMENT if hdr and not own_feeder() else _saved_adjustment()
+    data = {"command":"adjustment", "adjustment": adjustment, "tan":1}
+    return _hyperion_request(data) is not None
 
 def ambilight_turn_off():
     data = {"command":"componentstate", "componentstate":{"component": "LEDDEVICE", "state": False }, "tan":1}

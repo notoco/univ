@@ -366,7 +366,10 @@ def set_canary_feed(value: int) -> None:
 
 
 if __name__ == '__main__':
-    if IMPORT_ERROR:
+    if not xbmc.getCondVisibility('System.HasAddon(%s)' % CANARY_ID):
+        # a CoreELEC nightly: no Kodi capture of the video, the helper drives the Amlogic grabber
+        log('no CoreELEC canary, nothing to feed')
+    elif IMPORT_ERROR:
         log('the canary feed libraries are missing (%s), the canary feeder stays on' % IMPORT_ERROR,
             xbmc.LOGERROR)
         set_canary_feed(1)

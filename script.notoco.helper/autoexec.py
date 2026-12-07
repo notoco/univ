@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import threading
 import xbmc
 import control
 
@@ -20,10 +21,49 @@ class AmbilightMonitor(xbmc.Monitor):
             self.restore = True
 
 
+class AmbilightPlayer(xbmc.Player):
+    hdr = None  # unknown: Hyperion keeps its adjustment over a restart of Kodi
+    from_menu = True  # a start from the menu brightens the LEDs, a change of the TV channel does not
+
+    def set_hdr(self, hdr):
+        if hdr != self.hdr and control.ambilight_hdr(hdr):
+            self.hdr = hdr
+
+    def onPlayBackStarted(self):
+        if self.from_menu and not control.own_feeder():
+            control.ambilight_fade_start()
+
+    def onAVStarted(self):
+        if control.own_feeder():
+            return
+        self.set_hdr(bool(xbmc.getInfoLabel('VideoPlayer.HdrType')))
+        control.ambilight_grabber(True)
+        if self.from_menu:
+            self.from_menu = False
+            threading.Thread(target=control.ambilight_fade_in, args=(monitor, self), daemon=True).start()
+
+    def onPlayBackPaused(self):
+        if not control.own_feeder():
+            control.ambilight_pause(True)
+
+    def onPlayBackResumed(self):
+        control.ambilight_pause(False)
+
+    def onPlayBackStopped(self):
+        self.from_menu = True
+        control.ambilight_pause(False)
+        if not control.own_feeder():
+            control.ambilight_grabber(False)
+            self.set_hdr(False)
+
+    onPlayBackEnded = onPlayBackError = onPlayBackStopped
+
+
 # a change between day and night: the LEDs go to the other brightness slowly, not in one step in a film
 NIGHT_STEP = 2
 
 monitor = AmbilightMonitor()
+player = AmbilightPlayer()
 applied = None
 night = None
 ramping = False
@@ -31,6 +71,12 @@ while not monitor.abortRequested():
     if monitor.restore and control.hyperion_ready():
         monitor.restore = False
         control.ambilight_restore()
+        player.hdr = None
+        if not control.own_feeder():
+            playing = player.isPlayingVideo()
+            control.ambilight_grabber(playing)
+            if playing:
+                player.set_hdr(bool(xbmc.getInfoLabel('VideoPlayer.HdrType')))
         applied = control.target_bright()
         night = control.night_active()
         ramping = False
