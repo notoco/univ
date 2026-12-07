@@ -25,6 +25,9 @@ class Monitor(xbmc.Monitor):
         super().__init__()
         self.restore = True  # Hyperion has the values of its database (Kodi started, Hyperion restarted)
 
+    def onSettingsChanged(self) -> None:
+        hyperion.reload_settings()
+
     def onNotification(self, sender: str, method: str, data: str) -> None:
         if sender != hyperion.ADDON_ID:
             return

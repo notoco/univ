@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="service.notoco.ambilight" name="notoco ambilight" version="2.0.0" provider-name="notoco">
+<addon id="service.notoco.ambilight" name="notoco ambilight" version="2.0.1" provider-name="notoco">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -17,7 +17,7 @@
         </assets>
     </extension>
 </addon>
-<addon id="script.notoco.helper" name="pomocnik notoco" version="4.0.0" provider-name="notoco">
+<addon id="script.notoco.helper" name="pomocnik notoco" version="4.1.0" provider-name="notoco">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>

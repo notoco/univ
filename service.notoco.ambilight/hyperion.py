@@ -34,9 +34,16 @@ FADE_IN_STEPS = 40
 FADE_IN_WAIT_SECONDS = 10.0
 # the settings that lived in script.notoco.helper up to 3.9.0
 MIGRATED_SETTINGS = ('state', 'bright', 'night', 'night_start', 'night_end', 'night_bright')
+# Hyperion refuses an origin longer than 20 characters
+IDLE_ORIGIN = 'notoco idle'
+PAUSE_ORIGIN = 'notoco pause'
+# the service reads the settings every 2 s: from memory, read again after a change (onSettingsChanged) or this long
+SETTINGS_MAX_AGE = 60.0
 
 _connection: http.client.HTTPConnection | None = None
 _lock = threading.Lock()  # one connection at a time (service, fade thread)
+_settings: dict[str, str] = {}
+_settings_time = 0.0
 
 
 def log(message: str, level: int = xbmc.LOGINFO) -> None:
@@ -47,13 +54,25 @@ def notify(title: str, message: str) -> None:
     xbmcgui.Dialog().notification(title, message, xbmcaddon.Addon(ADDON_ID).getAddonInfo('icon'))
 
 
-# a new Addon each time: an Addon object keeps the settings of its creation (the service lives as long as Kodi)
+# a new Addon at each reading: an Addon object keeps the settings of its creation (the service lives as long as Kodi)
 def get_setting(name: str) -> str:
-    return xbmcaddon.Addon(ADDON_ID).getSetting(name)
+    global _settings_time
+    now = time.monotonic()
+    if now - _settings_time > SETTINGS_MAX_AGE:
+        _settings.clear()
+        _settings_time = now
+    if name not in _settings:
+        _settings[name] = xbmcaddon.Addon(ADDON_ID).getSetting(name)
+    return _settings[name]
 
 
 def set_setting(name: str, value: str) -> None:
     xbmcaddon.Addon(ADDON_ID).setSetting(name, value)
+    _settings[name] = value
+
+
+def reload_settings() -> None:
+    _settings.clear()
 
 
 def migrate_settings() -> None:
@@ -98,9 +117,14 @@ def _send(data: dict, show_error: bool) -> dict | None:
         if show_error:
             notify('Hyperion', 'Brak połączenia z Hyperion')
         return None
-    result = json.loads(response_body)
+    try:
+        result = json.loads(response_body)
+    except ValueError:
+        result = {'success': False, 'error': 'invalid answer'}
     if not result.get('success', True):
-        notify('Hyperion', 'Błąd Hyperion: ' + str(result.get('error', '')))
+        log('Hyperion error: %s %s' % (result.get('error', ''), result.get('errorData', '')), xbmc.LOGWARNING)
+        if show_error:
+            notify('Hyperion', 'Błąd Hyperion: ' + str(result.get('error', '')))
         return None
     return result
 
@@ -138,7 +162,7 @@ def switch() -> None:
 
 
 def idle_black() -> None:
-    data = {'command': 'color', 'color': [0, 0, 0], 'priority': IDLE_PRIORITY, 'origin': 'notoco ambilight idle',
+    data = {'command': 'color', 'color': [0, 0, 0], 'priority': IDLE_PRIORITY, 'origin': IDLE_ORIGIN,
             'tan': 1}
     request(data, show_error=False)
 
@@ -264,7 +288,7 @@ def fade_in(monitor: xbmc.Monitor, player: xbmc.Player) -> None:
 
 def pause_black(paused: bool) -> None:
     if paused:
-        data = {'command': 'color', 'color': [0, 0, 0], 'priority': PAUSE_PRIORITY, 'origin': 'notoco ambilight pause',
+        data = {'command': 'color', 'color': [0, 0, 0], 'priority': PAUSE_PRIORITY, 'origin': PAUSE_ORIGIN,
                 'tan': 1}
     else:
         data = {'command': 'clear', 'priority': PAUSE_PRIORITY, 'tan': 1}
