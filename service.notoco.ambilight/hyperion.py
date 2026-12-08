@@ -32,8 +32,8 @@ SDR_ADJUSTMENT = {'gammaRed': 1.75, 'gammaGreen': 1.75, 'gammaBlue': 1.75, 'satu
 IDLE_PRIORITY = 250
 # a paused video: black above the grabber (smoothing of Hyperion makes it a short fade)
 PAUSE_PRIORITY = 50
-# Hyperion smooths every change (200 ms): more steps would not look smoother
-FADE_IN_STEPS_PER_SECOND = 5
+# a step every 50 ms, the rate the smoothing of Hyperion sends to the LEDs (50 Hz): fewer steps show at low brightness
+FADE_IN_STEPS_PER_SECOND = 20
 FADE_IN_WAIT_SECONDS = 10.0
 # Hyperion refuses an origin longer than 20 characters
 IDLE_ORIGIN = 'notoco idle'
@@ -74,7 +74,11 @@ def get_setting(name: str) -> str:
 
 
 def set_setting(name: str, value: str) -> None:
-    xbmcaddon.Addon(ADDON_ID).setSetting(name, value)
+    addon = xbmcaddon.Addon(ADDON_ID)
+    # an unchanged value is not written: every write calls onSettingsChanged, the service restores then (restore() sets
+    # the state: written again each 2 s, the brightness of the settings sent in the middle of a fade)
+    if addon.getSetting(name) != value:
+        addon.setSetting(name, value)
     _settings[name] = value
 
 
@@ -321,11 +325,18 @@ def fade_in(monitor: xbmc.Monitor, player: xbmc.Player) -> None:
         return
     seconds = number('fade_seconds', 4, 1, 15)
     steps = int(seconds * FADE_IN_STEPS_PER_SECOND)
+    sent = 0  # fade_start() set 0
     for step in range(1, steps + 1):
-        # slow at first: the eye sees the low ones most
-        apply_bright(round(target_bright() * (step / steps) ** 3))
+        # linear: the brightness of Hyperion is already perceptual (1 % lights about 4 % of the full glow), a slower start
+        # only holds the lowest steps for long (camera test); whole numbers, a repeated one is not sent
+        bright = round(target_bright() * step / steps)
+        if bright != sent:
+            apply_bright(bright)
+            sent = bright
         if step < steps and monitor.waitForAbort(seconds / steps):
             return
+    if sent != target_bright():
+        apply_bright(target_bright())
 
 
 def pause_black(paused: bool) -> None:
