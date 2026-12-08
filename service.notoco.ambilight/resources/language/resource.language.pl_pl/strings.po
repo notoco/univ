@@ -1,0 +1,164 @@
+# Kodi Media Center language file
+# Addon Name: notoco ambilight
+# Addon id: service.notoco.ambilight
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+
+msgctxt "#32001"
+msgid "Lighting"
+msgstr "Podświetlenie"
+
+msgctxt "#32002"
+msgid "Enabled"
+msgstr "Włączone"
+
+msgctxt "#32003"
+msgid "Brightness"
+msgstr "Jasność"
+
+msgctxt "#32004"
+msgid "Brightness step of the up / down buttons"
+msgstr "Krok jasności przycisków góra / dół"
+
+msgctxt "#32005"
+msgid "Dimmer lighting at night"
+msgstr "Słabsze podświetlenie nocą"
+
+msgctxt "#32006"
+msgid "From"
+msgstr "Od godziny"
+
+msgctxt "#32007"
+msgid "Until"
+msgstr "Do godziny"
+
+msgctxt "#32008"
+msgid "Night brightness (% of the normal one)"
+msgstr "Jasność nocą (% zwykłej)"
+
+msgctxt "#32009"
+msgid "Day / night transition time (s, 0 = at once)"
+msgstr "Czas przejścia dzień / noc (s, 0 = od razu)"
+
+msgctxt "#32010"
+msgid "Behaviour"
+msgstr "Zachowanie"
+
+msgctxt "#32011"
+msgid "Smooth fade-in at the start of a video"
+msgstr "Płynne rozjaśnienie na starcie filmu"
+
+msgctxt "#32012"
+msgid "Fade-in time (s)"
+msgstr "Czas rozjaśnienia (s)"
+
+msgctxt "#32013"
+msgid "Dark while paused"
+msgstr "Wygaszenie przy pauzie"
+
+msgctxt "#32014"
+msgid "Dark in the menus (otherwise the Hyperion background / effect)"
+msgstr "Wygaszenie w menu (inaczej tło / efekt Hyperion)"
+
+msgctxt "#32015"
+msgid "HDR"
+msgstr "HDR"
+
+msgctxt "#32016"
+msgid "Colour correction for HDR videos"
+msgstr "Korekta kolorów dla filmów HDR"
+
+msgctxt "#32017"
+msgid "Gamma"
+msgstr "Gamma"
+
+msgctxt "#32018"
+msgid "Saturation"
+msgstr "Nasycenie"
+
+msgctxt "#32019"
+msgid "Brightness gain"
+msgstr "Wzmocnienie jasności"
+
+msgctxt "#32020"
+msgid "Colour calibration of SDR videos: the Hyperion web page (http://address:8090)"
+msgstr "Kalibracja kolorów filmów SDR: strona WWW Hyperion (http://adres:8090)"
+
+msgctxt "#32021"
+msgid "Connection"
+msgstr "Połączenie"
+
+msgctxt "#32022"
+msgid "Hyperion address (IP or name)"
+msgstr "Adres Hyperion (IP lub nazwa)"
+
+msgctxt "#32023"
+msgid "JSON API port (HTTP)"
+msgstr "Port JSON API (HTTP)"
+
+msgctxt "#32024"
+msgid "API token (when Hyperion requires authorisation)"
+msgstr "Token API (gdy Hyperion wymaga autoryzacji)"
+
+msgctxt "#32025"
+msgid "The buttons use the saved settings"
+msgstr "Przyciski działają na zapisanych ustawieniach"
+
+msgctxt "#32026"
+msgid "Test connection"
+msgstr "Sprawdź połączenie"
+
+msgctxt "#32027"
+msgid "Restart Hyperion"
+msgstr "Uruchom ponownie Hyperion"
+
+msgctxt "#32100"
+msgid "No connection to Hyperion"
+msgstr "Brak połączenia z Hyperion"
+
+msgctxt "#32101"
+msgid "Hyperion error: %s"
+msgstr "Błąd Hyperion: %s"
+
+msgctxt "#32102"
+msgid "No answer from %s:%d"
+msgstr "Brak odpowiedzi z %s:%d"
+
+msgctxt "#32103"
+msgid "Connected to %s:%d, Hyperion %s"
+msgstr "Połączono z %s:%d, Hyperion %s"
+
+msgctxt "#32104"
+msgid "Lighting off"
+msgstr "Wyłączono podświetlenie"
+
+msgctxt "#32105"
+msgid "Lighting on"
+msgstr "Włączono podświetlenie"
+
+msgctxt "#32106"
+msgid "Brightness: %d"
+msgstr "Jasność: %d"
+
+msgctxt "#32107"
+msgid "Brightness set to: %d"
+msgstr "Jasność ustawiona na: %d"
+
+msgctxt "#32108"
+msgid " (night: %d)"
+msgstr " (noc: %d)"
+
+msgctxt "#32109"
+msgid "Invalid format of the brightness value."
+msgstr "Nieprawidłowy format wartości jasności."
+
+msgctxt "#32110"
+msgid "Invalid brightness value. Range 0-100."
+msgstr "Nieprawidłowa wartość jasności. Zakres 0-100."
+
+msgctxt "#32111"
+msgid "No brightness percentage for 'amb_set_brightness'"
+msgstr "Brak wartości procentowej jasności dla 'amb_set_brightness'"

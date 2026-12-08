@@ -23,9 +23,11 @@ def main(arguments: list[str]) -> None:
         if len(arguments) > 2:
             hyperion.set_brightness(arguments[2])
         else:
-            hyperion.notify('Ambilight', "Brak wartości procentowej jasności dla 'amb_set_brightness'")
+            hyperion.notify('Ambilight', hyperion.text(32111))
     elif action == 'hypereset':
         hyperion.restart()
+    elif action == 'test':
+        hyperion.test_connection()
     else:
         hyperion.log('unknown action %r' % action)
 

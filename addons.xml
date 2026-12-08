@@ -1,26 +1,30 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="service.notoco.ambilight" name="notoco ambilight" version="2.0.1" provider-name="notoco">
+<addon id="service.notoco.ambilight" name="notoco ambilight" version="2.1.0" provider-name="notoco">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
     <extension point="xbmc.service" library="service.py" start="login"/>
     <extension point="xbmc.python.script" library="script.py">
         <provides>executable</provides>
+        <reuselanguageinvoker>true</reuselanguageinvoker>
     </extension>
     <extension point="xbmc.addon.metadata">
         <platform>all</platform>
-        <summary lang="en">Podświetlenie Hyperion dla CoreELEC (nightly i canary)</summary>
-        <description lang="en">Wszystko o podświetleniu: stan, jasność (też nocna), czerń w menu i w pauzie, płynne rozjaśnienie. Nightly: grabber Amlogic tylko podczas filmu z korektą HDR. Canary: własny obraz Kodi bez napisów i menu.</description>
+        <summary lang="en_GB">Hyperion.NG lighting for CoreELEC</summary>
+        <summary lang="pl_PL">Podświetlenie Hyperion.NG dla CoreELEC</summary>
+        <description lang="en_GB">Everything about the lighting: state, brightness (a night one too), dark menus and pause, a smooth fade-in, HDR colour correction. The Amlogic grabber runs only while a video plays. Hyperion on this box or in the network (address, port, token).</description>
+        <description lang="pl_PL">Wszystko o podświetleniu: stan, jasność (też nocna), czerń w menu i w pauzie, płynne rozjaśnienie, korekta HDR. Grabber Amlogic włączony tylko podczas filmu. Hyperion lokalny albo w sieci (adres, port, token).</description>
         <assets>
             <icon>icon.png</icon>
         </assets>
     </extension>
 </addon>
-<addon id="script.notoco.helper" name="pomocnik notoco" version="4.1.0" provider-name="notoco">
+<addon id="script.notoco.helper" name="pomocnik notoco" version="4.2.0" provider-name="notoco">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
+    <extension point="xbmc.service" library="service.py" start="login"/>
     <extension point="xbmc.python.script" library="addon.py">
         <reuselanguageinvoker>true</reuselanguageinvoker>
     </extension>

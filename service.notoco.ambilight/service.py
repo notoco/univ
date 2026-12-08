@@ -1,32 +1,32 @@
 """notoco ambilight: everything about the Hyperion LEDs of the box.
 
-CoreELEC canary: feeder.py sends the picture of Kodi itself (fades, pause in the picture).
-CoreELEC nightly: the Amlogic grabber of Hyperion.NG, switched on only for a video, with the HDR
+The Amlogic grabber of Hyperion.NG (CoreELEC nightly), switched on only for a video, with the HDR
 correction, a brightness fade-in and a black pause done over the JSON API (hyperion.py).
 Always: the idle black in the menus, the state and the brightness (night one too) after a restart of
-Hyperion, the buttons (NotifyAll amb_up / amb_down / amb_switch).
+Hyperion or a change of the settings, the buttons (NotifyAll amb_up / amb_down / amb_switch).
 """
 
 from __future__ import annotations
 
+import math
 import threading
 
 import xbmc
 
-import feeder
 import hyperion
 
-# a change between day and night: the LEDs go to the other brightness slowly, not in one step in a film
-NIGHT_STEP = 2
+LOOP_SECONDS = 2
 
 
 class Monitor(xbmc.Monitor):
     def __init__(self) -> None:
         super().__init__()
         self.restore = True  # Hyperion has the values of its database (Kodi started, Hyperion restarted)
+        self.settings_changed = False
 
     def onSettingsChanged(self) -> None:
         hyperion.reload_settings()
+        self.settings_changed = True
 
     def onNotification(self, sender: str, method: str, data: str) -> None:
         if sender != hyperion.ADDON_ID:
@@ -43,12 +43,11 @@ class Monitor(xbmc.Monitor):
 
 
 class GrabberPlayer(xbmc.Player):
-    """Without the own feeder: the Amlogic grabber only while a video plays."""
+    """The Amlogic grabber only while a video plays."""
 
-    def __init__(self, monitor: Monitor, grabber_mode: bool) -> None:
+    def __init__(self, monitor: Monitor) -> None:
         super().__init__()
         self.monitor = monitor
-        self.grabber_mode = grabber_mode
         self.hdr: bool | None = None  # unknown: Hyperion keeps its adjustment over a restart of Kodi
         self.from_menu = True  # a start from the menu brightens the LEDs, a change of the TV channel does not
 
@@ -61,56 +60,64 @@ class GrabberPlayer(xbmc.Player):
         hyperion.grabber(True)
 
     def onPlayBackStarted(self) -> None:
-        if self.grabber_mode and self.from_menu:
+        if self.from_menu:
             hyperion.fade_start()
 
     def onAVStarted(self) -> None:
-        if not self.grabber_mode:
-            return
         self.playing_started()
         if self.from_menu:
             self.from_menu = False
             threading.Thread(target=hyperion.fade_in, args=(self.monitor, self), daemon=True).start()
 
     def onPlayBackPaused(self) -> None:
-        if self.grabber_mode:
-            hyperion.pause_black(True)
+        hyperion.pause_black(True)
 
     def onPlayBackResumed(self) -> None:
-        if self.grabber_mode:
-            hyperion.pause_black(False)
+        hyperion.pause_black(False)
 
     def onPlayBackStopped(self) -> None:
         self.from_menu = True
-        if self.grabber_mode:
-            hyperion.pause_black(False)
-            hyperion.grabber(False)
-            self.set_hdr(False)
+        hyperion.pause_black(False)
+        hyperion.grabber(False)
+        self.set_hdr(False)
 
     onPlayBackEnded = onPlayBackError = onPlayBackStopped
 
 
+def night_step(applied: int, target: int) -> int:
+    # a change between day and night: the LEDs go to the other brightness slowly, not in one step in a film
+    seconds = hyperion.number('night_seconds', 60, 0, 600)
+    if not seconds:
+        return abs(target - applied) or 1
+    return max(1, math.ceil(abs(target - applied) * LOOP_SECONDS / seconds))
+
+
 def main() -> None:
-    hyperion.migrate_settings()
-    grabber_mode = not feeder.canary()
-    if not grabber_mode:
-        threading.Thread(target=feeder.run, daemon=True).start()
-    hyperion.log('mode: %s' % ('Amlogic grabber' if grabber_mode else 'Kodi feed (canary)'))
+    hyperion.log('started, Hyperion at %s:%d' % hyperion.server())
     monitor = Monitor()
-    player = GrabberPlayer(monitor, grabber_mode)
+    player = GrabberPlayer(monitor)
     applied: int | None = None
     night: bool | None = None
     ramping = False
+    step = 1
     while not monitor.abortRequested():
+        if monitor.settings_changed and not monitor.restore:
+            monitor.settings_changed = False
+            hyperion.restore()  # the state, the brightness and the idle black of the new settings
+            applied = hyperion.target_bright()
+            night = hyperion.night_active()
+            ramping = False
+            if player.hdr:
+                player.hdr = None
+                player.set_hdr(True)  # the new HDR values, or the calibration when the correction is off
         if monitor.restore and hyperion.ready():
             monitor.restore = False
             hyperion.restore()
-            if grabber_mode:
-                player.hdr = None
-                if player.isPlayingVideo():
-                    player.playing_started()
-                else:
-                    hyperion.grabber(False)
+            player.hdr = None
+            if player.isPlayingVideo():
+                player.playing_started()
+            else:
+                hyperion.grabber(False)
             applied = hyperion.target_bright()
             night = hyperion.night_active()
             ramping = False
@@ -120,15 +127,16 @@ def main() -> None:
             if now_night != night:
                 night = now_night
                 ramping = True
+                step = night_step(applied, target)
             if not ramping:
                 applied = target  # a change of the settings or the buttons, they set it themselves
             elif applied != target:
-                step = max(-NIGHT_STEP, min(NIGHT_STEP, target - applied))
-                if hyperion.apply_bright(applied + step):
-                    applied += step
+                change = max(-step, min(step, target - applied))
+                if hyperion.apply_bright(applied + change):
+                    applied += change
             else:
                 ramping = False
-        if monitor.waitForAbort(2):
+        if monitor.waitForAbort(LOOP_SECONDS):
             break
 
 

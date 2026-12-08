@@ -1,0 +1,164 @@
+# Kodi Media Center language file
+# Addon Name: notoco ambilight
+# Addon id: service.notoco.ambilight
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgctxt "#32001"
+msgid "Lighting"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Enabled"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Brightness"
+msgstr ""
+
+msgctxt "#32004"
+msgid "Brightness step of the up / down buttons"
+msgstr ""
+
+msgctxt "#32005"
+msgid "Dimmer lighting at night"
+msgstr ""
+
+msgctxt "#32006"
+msgid "From"
+msgstr ""
+
+msgctxt "#32007"
+msgid "Until"
+msgstr ""
+
+msgctxt "#32008"
+msgid "Night brightness (% of the normal one)"
+msgstr ""
+
+msgctxt "#32009"
+msgid "Day / night transition time (s, 0 = at once)"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Behaviour"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Smooth fade-in at the start of a video"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Fade-in time (s)"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Dark while paused"
+msgstr ""
+
+msgctxt "#32014"
+msgid "Dark in the menus (otherwise the Hyperion background / effect)"
+msgstr ""
+
+msgctxt "#32015"
+msgid "HDR"
+msgstr ""
+
+msgctxt "#32016"
+msgid "Colour correction for HDR videos"
+msgstr ""
+
+msgctxt "#32017"
+msgid "Gamma"
+msgstr ""
+
+msgctxt "#32018"
+msgid "Saturation"
+msgstr ""
+
+msgctxt "#32019"
+msgid "Brightness gain"
+msgstr ""
+
+msgctxt "#32020"
+msgid "Colour calibration of SDR videos: the Hyperion web page (http://address:8090)"
+msgstr ""
+
+msgctxt "#32021"
+msgid "Connection"
+msgstr ""
+
+msgctxt "#32022"
+msgid "Hyperion address (IP or name)"
+msgstr ""
+
+msgctxt "#32023"
+msgid "JSON API port (HTTP)"
+msgstr ""
+
+msgctxt "#32024"
+msgid "API token (when Hyperion requires authorisation)"
+msgstr ""
+
+msgctxt "#32025"
+msgid "The buttons use the saved settings"
+msgstr ""
+
+msgctxt "#32026"
+msgid "Test connection"
+msgstr ""
+
+msgctxt "#32027"
+msgid "Restart Hyperion"
+msgstr ""
+
+msgctxt "#32100"
+msgid "No connection to Hyperion"
+msgstr ""
+
+msgctxt "#32101"
+msgid "Hyperion error: %s"
+msgstr ""
+
+msgctxt "#32102"
+msgid "No answer from %s:%d"
+msgstr ""
+
+msgctxt "#32103"
+msgid "Connected to %s:%d, Hyperion %s"
+msgstr ""
+
+msgctxt "#32104"
+msgid "Lighting off"
+msgstr ""
+
+msgctxt "#32105"
+msgid "Lighting on"
+msgstr ""
+
+msgctxt "#32106"
+msgid "Brightness: %d"
+msgstr ""
+
+msgctxt "#32107"
+msgid "Brightness set to: %d"
+msgstr ""
+
+msgctxt "#32108"
+msgid " (night: %d)"
+msgstr ""
+
+msgctxt "#32109"
+msgid "Invalid format of the brightness value."
+msgstr ""
+
+msgctxt "#32110"
+msgid "Invalid brightness value. Range 0-100."
+msgstr ""
+
+msgctxt "#32111"
+msgid "No brightness percentage for 'amb_set_brightness'"
+msgstr ""
