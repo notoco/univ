@@ -10,12 +10,16 @@ from __future__ import annotations
 
 import math
 import threading
+import time
 
 import xbmc
 
 import hyperion
 
 LOOP_SECONDS = 2
+# a restart of Hyperion from elsewhere (its web page, an update, a crash) is not told: seen by its brightness, the one
+# of its database again; not checked during a fade-in (its own brightness on the way)
+CHECK_SECONDS = 10
 
 
 class Monitor(xbmc.Monitor):
@@ -50,6 +54,11 @@ class GrabberPlayer(xbmc.Player):
         self.monitor = monitor
         self.hdr: bool | None = None  # unknown: Hyperion keeps its adjustment over a restart of Kodi
         self.from_menu = True  # a start from the menu brightens the LEDs, a change of the TV channel does not
+        self.fade: threading.Thread | None = None
+        self.fade_waits = False  # the LEDs at 0 from the start of a play to its picture (the fade thread not yet)
+
+    def fading(self) -> bool:
+        return self.fade_waits or (self.fade is not None and self.fade.is_alive())
 
     def set_hdr(self, enabled: bool) -> None:
         if enabled != self.hdr and hyperion.hdr(enabled):
@@ -61,13 +70,16 @@ class GrabberPlayer(xbmc.Player):
 
     def onPlayBackStarted(self) -> None:
         if self.from_menu:
+            self.fade_waits = True
             hyperion.fade_start()
 
     def onAVStarted(self) -> None:
         self.playing_started()
         if self.from_menu:
             self.from_menu = False
-            threading.Thread(target=hyperion.fade_in, args=(self.monitor, self), daemon=True).start()
+            self.fade = threading.Thread(target=hyperion.fade_in, args=(self.monitor, self), daemon=True)
+            self.fade.start()
+            self.fade_waits = False
 
     def onPlayBackPaused(self) -> None:
         hyperion.pause_black(True)
@@ -77,6 +89,7 @@ class GrabberPlayer(xbmc.Player):
 
     def onPlayBackStopped(self) -> None:
         self.from_menu = True
+        self.fade_waits = False
         hyperion.pause_black(False)
         hyperion.grabber(False)
         self.set_hdr(False)
@@ -100,6 +113,7 @@ def main() -> None:
     night: bool | None = None
     ramping = False
     step = 1
+    next_check = time.monotonic() + CHECK_SECONDS
     while not monitor.abortRequested():
         if monitor.settings_changed and not monitor.restore:
             monitor.settings_changed = False
@@ -136,6 +150,13 @@ def main() -> None:
                     applied += change
             else:
                 ramping = False
+            if time.monotonic() >= next_check and not player.fading():
+                next_check = time.monotonic() + CHECK_SECONDS
+                server_bright = hyperion.server_bright()
+                if server_bright != applied:  # None: no answer, the state set again when it answers
+                    hyperion.log('Hyperion restarted or not reachable (brightness %s, set %d): state set again'
+                                 % (server_bright, applied))
+                    monitor.restore = True
         if monitor.waitForAbort(LOOP_SECONDS):
             break
 

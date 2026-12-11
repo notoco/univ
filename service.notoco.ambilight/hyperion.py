@@ -163,6 +163,15 @@ def ready() -> bool:
     return request({'command': 'sysinfo', 'tan': 1}, show_error=False) is not None
 
 
+def server_bright() -> int | None:
+    """The brightness Hyperion has now, None: no answer."""
+    result = request({'command': 'serverinfo', 'tan': 1}, show_error=False)
+    try:
+        return int(result['info']['adjustment'][0]['brightness'])  # type: ignore[index]
+    except (TypeError, KeyError, IndexError, ValueError):
+        return None
+
+
 def test_connection() -> None:
     host, port = server()
     result = request({'command': 'sysinfo', 'tan': 1}, show_error=False)
