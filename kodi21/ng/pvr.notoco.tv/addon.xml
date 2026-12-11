@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addon
   id="pvr.notoco.tv"
-  version="1.5.2~ng"
+  version="1.5.3~ng"
   name="Notoco TV"
   provider-name="notoco">
   <requires>
@@ -17,7 +17,7 @@
   </requires>
   <extension
     point="kodi.pvrclient"
-    library_linux="pvr.notoco.tv.so.1.5.2"/>
+    library_linux="pvr.notoco.tv.so.1.5.3"/>
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
     <platform>linux</platform>
@@ -26,7 +26,12 @@
     <summary lang="pl_PL">Klient TV dla listy IPTV z serwera Flussonic</summary>
     <description lang="en_GB">Live TV, a seekable archive and recordings from the archive. The add-on reads the streams itself, so a channel switch takes a fraction of a second.</description>
     <description lang="pl_PL">Telewizja na żywo, archiwum z przewijaniem i nagrania z archiwum. Dodatek sam czyta strumienie, więc zmiana kanału trwa ułamek sekundy.</description>
-    <news>1.5.2
+    <news>1.5.3
+- Start po dłuższej przerwie od razu z przewodnikiem z ostatniej kopii; nowy przewodnik zaraz potem odświeża tylko zmienione kanały
+- Stan dodatku pokazuje pamięć samego dodatku: przewodnik i bufory strumienia
+- Przewodnik nie jest pobierany przy każdym starcie, gdy serwer podał ten sam plik co ostatnio
+
+1.5.2
 - Kanał, którego dostawca nie podaje (np. wygasły abonament), zamyka się po około 2 s zamiast 9
 
 1.5.1

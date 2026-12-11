@@ -579,3 +579,7 @@ msgstr "Serwer zapasowy: %s"
 msgctxt "#30152"
 msgid "%s  %s: playlist %d ms, segment %d ms"
 msgstr "%s  %s: playlista %d ms, fragment %d ms"
+
+msgctxt "#30153"
+msgid "Add-on memory: guide %.1f MB, stream buffers %.1f MB"
+msgstr "Pamięć dodatku: przewodnik %.1f MB, bufory strumienia %.1f MB"
