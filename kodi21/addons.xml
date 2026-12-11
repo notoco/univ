@@ -2,7 +2,7 @@
 <addons>
 <addon
   id="pvr.notoco.tv"
-  version="1.5.3"
+  version="1.5.4"
   name="Notoco TV"
   provider-name="notoco">
   <requires>
@@ -18,7 +18,7 @@
   </requires>
   <extension
     point="kodi.pvrclient"
-    library_linux="pvr.notoco.tv.so.1.5.3"/>
+    library_linux="pvr.notoco.tv.so.1.5.4"/>
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
     <platform>linux-aarch64</platform>
@@ -27,7 +27,10 @@
     <summary lang="pl_PL">Klient TV dla listy IPTV z serwera Flussonic</summary>
     <description lang="en_GB">Live TV, a seekable archive and recordings from the archive. The add-on reads the streams itself, so a channel switch takes a fraction of a second.</description>
     <description lang="pl_PL">Telewizja na żywo, archiwum z przewijaniem i nagrania z archiwum. Dodatek sam czyta strumienie, więc zmiana kanału trwa ułamek sekundy.</description>
-    <news>1.5.3
+    <news>1.5.4
+- Nowa opcja w Przewodniku: dni wstecz jak archiwum (całe archiwum do wyboru z przewodnika)
+
+1.5.3
 - Start po dłuższej przerwie od razu z przewodnikiem z ostatniej kopii; nowy przewodnik zaraz potem odświeża tylko zmienione kanały
 - Stan dodatku pokazuje pamięć samego dodatku: przewodnik i bufory strumienia
 - Przewodnik nie jest pobierany przy każdym starcie, gdy serwer podał ten sam plik co ostatnio
@@ -76,7 +79,7 @@
 </addon>
 <addon
   id="pvr.notoco.tv"
-  version="1.5.3~ng"
+  version="1.5.4~ng"
   name="Notoco TV"
   provider-name="notoco">
   <requires>
@@ -92,7 +95,7 @@
   </requires>
   <extension
     point="kodi.pvrclient"
-    library_linux="pvr.notoco.tv.so.1.5.3"/>
+    library_linux="pvr.notoco.tv.so.1.5.4"/>
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
     <platform>linux</platform>
@@ -101,7 +104,10 @@
     <summary lang="pl_PL">Klient TV dla listy IPTV z serwera Flussonic</summary>
     <description lang="en_GB">Live TV, a seekable archive and recordings from the archive. The add-on reads the streams itself, so a channel switch takes a fraction of a second.</description>
     <description lang="pl_PL">Telewizja na żywo, archiwum z przewijaniem i nagrania z archiwum. Dodatek sam czyta strumienie, więc zmiana kanału trwa ułamek sekundy.</description>
-    <news>1.5.3
+    <news>1.5.4
+- Nowa opcja w Przewodniku: dni wstecz jak archiwum (całe archiwum do wyboru z przewodnika)
+
+1.5.3
 - Start po dłuższej przerwie od razu z przewodnikiem z ostatniej kopii; nowy przewodnik zaraz potem odświeża tylko zmienione kanały
 - Stan dodatku pokazuje pamięć samego dodatku: przewodnik i bufory strumienia
 - Przewodnik nie jest pobierany przy każdym starcie, gdy serwer podał ten sam plik co ostatnio

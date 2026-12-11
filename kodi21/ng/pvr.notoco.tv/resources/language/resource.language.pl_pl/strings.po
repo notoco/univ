@@ -583,3 +583,11 @@ msgstr "%s  %s: playlista %d ms, fragment %d ms"
 msgctxt "#30153"
 msgid "Add-on memory: guide %.1f MB, stream buffers %.1f MB"
 msgstr "Pamięć dodatku: przewodnik %.1f MB, bufory strumienia %.1f MB"
+
+msgctxt "#30154"
+msgid "Guide past days as the archive"
+msgstr "Dni przewodnika wstecz jak archiwum"
+
+msgctxt "#30155"
+msgid "Sets Kodi's guide past days (PVR settings) to the longest archive of the list, so every programme of the archive can be chosen in the guide. More days take more memory. Turned off, the last value stays."
+msgstr "Ustawia dni wstecz przewodnika Kodi (ustawienia PVR) na najdłuższe archiwum z listy, żeby z przewodnika dało się wybrać każdy program z archiwum. Więcej dni to więcej pamięci. Wyłączenie zostawia ostatnią wartość."

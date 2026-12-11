@@ -583,3 +583,11 @@ msgstr ""
 msgctxt "#30153"
 msgid "Add-on memory: guide %.1f MB, stream buffers %.1f MB"
 msgstr ""
+
+msgctxt "#30154"
+msgid "Guide past days as the archive"
+msgstr ""
+
+msgctxt "#30155"
+msgid "Sets Kodi's guide past days (PVR settings) to the longest archive of the list, so every programme of the archive can be chosen in the guide. More days take more memory. Turned off, the last value stays."
+msgstr ""

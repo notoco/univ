@@ -13,6 +13,9 @@ The buttons of the Tools category send NotifyAll(pvr.notoco.tv,<action>) after t
 saved and closed. "clear_resume" is done here; the others belong to the add-on, which hears only
 its settings: the service writes "<action> <time>" to the hidden "command" setting and Kodi passes
 it to the add-on with the next settings transfer.
+
+Guide days (the guideArchiveDays setting): Kodi's guide past days are set to the longest archive of
+the list, which the add-on writes to the hidden "archiveDays" setting.
 """
 
 from __future__ import annotations
@@ -194,6 +197,19 @@ def resume_from_seconds(addon: xbmcaddon.Addon) -> int:
     return max(1, addon.getSettingInt('resumeMinMinutes')) * 60
 
 
+def apply_archive_days() -> None:
+    """Kodi's guide past days set to the longest archive of the list (written by the add-on to the
+    hidden archiveDays setting) when guideArchiveDays is on; Kodi then gives the add-on the new days."""
+    addon = xbmcaddon.Addon(ADDON_ID)
+    days = addon.getSettingInt('archiveDays')
+    if not addon.getSettingBool('guideArchiveDays') or days <= 0:
+        return
+    current = jsonrpc('Settings.GetSettingValue', {'setting': 'epg.pastdaystodisplay'}).get('value')
+    if current != days:
+        jsonrpc('Settings.SetSettingValue', {'setting': 'epg.pastdaystodisplay', 'value': days})
+        xbmc.log(f'{ADDON_ID}: guide past days {current} -> {days} (the archive)', xbmc.LOGINFO)
+
+
 def apply_keymap() -> None:
     """The keymap written when the keys are on (and it differs), removed when they are off; Kodi
     reloads its keymaps after a change."""
@@ -251,10 +267,12 @@ class Monitor(xbmc.Monitor):
 
     def onSettingsChanged(self) -> None:
         apply_keymap()
+        apply_archive_days()
 
 
 if __name__ == '__main__':
     apply_keymap()
+    apply_archive_days()
     monitor = Monitor()
     player = ResumePlayer()
     while not monitor.waitForAbort(TRACK_SECONDS):
