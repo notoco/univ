@@ -1,0 +1,593 @@
+# Kodi Media Center language file
+# Addon Name: Notoco TV
+# Addon id: pvr.notoco.tv
+msgid ""
+msgstr ""
+"Language: pl-pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#30000"
+msgid "Notoco TV"
+msgstr "Notoco TV"
+
+msgctxt "#30001"
+msgid "Channels"
+msgstr "Kanały"
+
+msgctxt "#30002"
+msgid "Channel list (M3U)"
+msgstr "Lista kanałów (M3U)"
+
+msgctxt "#30003"
+msgid "The M3U file of the provider (local or network path)."
+msgstr "Plik M3U od dostawcy (ścieżka lokalna lub sieciowa)."
+
+msgctxt "#30004"
+msgid "Programme guide (XMLTV) URL"
+msgstr "Adres przewodnika (XMLTV)"
+
+msgctxt "#30005"
+msgid "XMLTV address or path, plain or .gz."
+msgstr "Adres lub ścieżka XMLTV, zwykły albo .gz."
+
+msgctxt "#30006"
+msgid "Recordings"
+msgstr "Nagrywanie"
+
+msgctxt "#30007"
+msgid "Recording folder"
+msgstr "Folder nagrań"
+
+msgctxt "#30008"
+msgid "Programmes recorded from the archive are saved to this folder (local or network)."
+msgstr "Do tego folderu (lokalnego lub sieciowego) trafiają programy nagrane z archiwum."
+
+msgctxt "#30010"
+msgid "Record (from the archive after the programme)"
+msgstr "Nagraj (z archiwum po zakończeniu programu)"
+
+msgctxt "#30011"
+msgid "Manual recording (from the archive)"
+msgstr "Nagranie ręczne (z archiwum)"
+
+msgctxt "#30012"
+msgid "When should the recording be downloaded?"
+msgstr "Kiedy pobrać nagranie?"
+
+msgctxt "#30013"
+msgid "Now"
+msgstr "Teraz"
+
+msgctxt "#30014"
+msgid "Right after the programme"
+msgstr "Zaraz po zakończeniu programu"
+
+msgctxt "#30015"
+msgid "At a chosen time…"
+msgstr "O wybranej godzinie…"
+
+msgctxt "#30016"
+msgid "Backup server (host:port)"
+msgstr "Serwer zapasowy (host:port)"
+
+msgctxt "#30017"
+msgid "Used after three failed requests to the server from the list, for example eu.stream.itvn.io:4000. Empty: none."
+msgstr "Używany po trzech nieudanych zapytaniach do serwera z listy, np. eu.stream.itvn.io:4000. Puste: brak."
+
+msgctxt "#30018"
+msgid "Live delay (seconds)"
+msgstr "Opóźnienie na żywo (sekundy)"
+
+msgctxt "#30019"
+msgid "Live TV plays from the archive this far behind the broadcast (pause and rewind work). Below about 8 s the next segment may come too late and the picture stops for a moment."
+msgstr "Telewizja na żywo leci z archiwum o tyle za nadawaniem (działa pauza i cofanie). Poniżej ok. 8 s kolejny fragment może nie zdążyć i obraz na chwilę stanie."
+
+msgctxt "#30020"
+msgid "Switched to the backup server"
+msgstr "Przełączono na serwer zapasowy"
+
+msgctxt "#30021"
+msgid "Switched back to the main server"
+msgstr "Wrócono na serwer główny"
+
+msgctxt "#30022"
+msgid "%s: recorded"
+msgstr "%s: nagrano"
+
+msgctxt "#30023"
+msgid "%s: not in the archive"
+msgstr "%s: brak w archiwum"
+
+msgctxt "#30024"
+msgid "%s: not enough disk space (%.1f GB needed, %.1f GB free)"
+msgstr "%s: za mało miejsca na dysku (potrzeba %.1f GB, wolne %.1f GB)"
+
+msgctxt "#30025"
+msgid "%s: cannot write the file"
+msgstr "%s: nie można zapisać pliku"
+
+msgctxt "#30026"
+msgid "%s: no recording folder set"
+msgstr "%s: nie ustawiono folderu nagrań"
+
+msgctxt "#30030"
+msgid "Live (time shift)"
+msgstr "Na żywo (z przesunięciem czasowym)"
+
+msgctxt "#30031"
+msgid "Time shift, %d:%02d:%02d behind"
+msgstr "Przesunięcie o %d:%02d:%02d"
+
+msgctxt "#30032"
+msgid "Archive"
+msgstr "Archiwum"
+
+msgctxt "#30033"
+msgid "Live"
+msgstr "Na żywo"
+
+msgctxt "#30034"
+msgid "download"
+msgstr "pobieranie"
+
+msgctxt "#30035"
+msgid "Channel list source"
+msgstr "Źródło listy kanałów"
+
+msgctxt "#30036"
+msgid "A file (local or network path) or a web address typed in."
+msgstr "Plik (ścieżka lokalna lub sieciowa) albo wpisany adres www."
+
+msgctxt "#30037"
+msgid "File"
+msgstr "Plik"
+
+msgctxt "#30038"
+msgid "Web address"
+msgstr "Adres www"
+
+msgctxt "#30039"
+msgid "Channel list (M3U) address"
+msgstr "Adres listy kanałów (M3U)"
+
+msgctxt "#30040"
+msgid "http(s) address of the provider's M3U list."
+msgstr "Adres http(s) listy M3U od dostawcy."
+
+msgctxt "#30041"
+msgid "Channel groups from the list"
+msgstr "Grupy kanałów z listy"
+
+msgctxt "#30042"
+msgid "The groups of the M3U list (group-title) as channel groups in Kodi."
+msgstr "Grupy z listy M3U (group-title) jako grupy kanałów w Kodi."
+
+msgctxt "#30043"
+msgid "Resume archive programmes"
+msgstr "Wznawianie programów z archiwum"
+
+msgctxt "#30044"
+msgid "A programme from the archive watched in part asks whether to play on from where it stopped."
+msgstr "Program z archiwum obejrzany w części pyta, czy oglądać dalej od miejsca przerwania."
+
+msgctxt "#30045"
+msgid "Resume from %s?"
+msgstr "Wznowić od %s?"
+
+msgctxt "#30050"
+msgid "Programme guide"
+msgstr "Przewodnik"
+
+msgctxt "#30051"
+msgid "Playback"
+msgstr "Odtwarzanie"
+
+msgctxt "#30052"
+msgid "Tools"
+msgstr "Narzędzia"
+
+msgctxt "#30053"
+msgid "Resuming"
+msgstr "Wznawianie"
+
+msgctxt "#30054"
+msgid "Channel groups to show"
+msgstr "Grupy kanałów do pokazania"
+
+msgctxt "#30055"
+msgid "Pick the groups of the list whose channels Kodi shows (fewer channels: less memory and a faster guide). Channels without a group are always shown."
+msgstr "Wybierz grupy z listy, których kanały pokazuje Kodi (mniej kanałów to mniej pamięci i szybszy przewodnik). Kanały bez grupy są zawsze widoczne."
+
+msgctxt "#30056"
+msgid "Channel numbers"
+msgstr "Numery kanałów"
+
+msgctxt "#30057"
+msgid "The numbers of the list (tvg-chno) or 1, 2, 3… in the order of the shown channels."
+msgstr "Numery z listy (tvg-chno) albo 1, 2, 3… w kolejności widocznych kanałów."
+
+msgctxt "#30058"
+msgid "From the list"
+msgstr "Z listy"
+
+msgctxt "#30059"
+msgid "In order"
+msgstr "Kolejno"
+
+msgctxt "#30060"
+msgid "Refresh the channel list every"
+msgstr "Odświeżaj listę kanałów co"
+
+msgctxt "#30061"
+msgid "The list is read again this often (not while a channel plays: the provider allows one connection)."
+msgstr "Lista jest wczytywana ponownie tak często (nie w trakcie oglądania: dostawca pozwala na jedno połączenie)."
+
+msgctxt "#30062"
+msgid "Refresh the guide every"
+msgstr "Odświeżaj przewodnik co"
+
+msgctxt "#30063"
+msgid "The guide is downloaded again this often; Kodi gets only the channels whose programmes changed."
+msgstr "Przewodnik jest pobierany ponownie tak często; Kodi dostaje tylko kanały, w których zmieniły się programy."
+
+msgctxt "#30064"
+msgid "Guide details"
+msgstr "Szczegóły przewodnika"
+
+msgctxt "#30065"
+msgid "Less detail takes less memory: without the cast, or only titles, genres and episode numbers (no descriptions or pictures)."
+msgstr "Mniej szczegółów to mniej pamięci: bez obsady albo tylko tytuły, gatunki i numery odcinków (bez opisów i obrazków)."
+
+msgctxt "#30066"
+msgid "All"
+msgstr "Pełne"
+
+msgctxt "#30067"
+msgid "Without the cast"
+msgstr "Bez obsady"
+
+msgctxt "#30068"
+msgid "Titles only"
+msgstr "Tylko tytuły"
+
+msgctxt "#30069"
+msgid "Time shift (pause and rewind live TV)"
+msgstr "Przesunięcie czasu (pauza i cofanie na żywo)"
+
+msgctxt "#30070"
+msgid "Live TV plays from the archive a few seconds behind the broadcast. Off: the plain live stream (less memory, no rewind)."
+msgstr "Telewizja na żywo leci z archiwum kilka sekund za nadawaniem. Wyłączone: zwykły strumień na żywo (mniej pamięci, bez cofania)."
+
+msgctxt "#30071"
+msgid "Download ahead"
+msgstr "Zapas przy słabym łączu"
+
+msgctxt "#30072"
+msgid "Segments downloaded ahead of the picture (about 5 MB each): more is steadier on a weak connection, less takes less memory."
+msgstr "Ile fragmentów (ok. 5 MB każdy) jest pobieranych przed obrazem: więcej to stabilniej na słabym łączu, mniej to mniej pamięci."
+
+msgctxt "#30073"
+msgid "Small (less memory)"
+msgstr "Mały (mniej pamięci)"
+
+msgctxt "#30074"
+msgid "Normal"
+msgstr "Normalny"
+
+msgctxt "#30075"
+msgid "Large (steadier)"
+msgstr "Duży (stabilniej)"
+
+msgctxt "#30076"
+msgid "Pause buffer of channels without an archive"
+msgstr "Bufor pauzy kanałów bez archiwum"
+
+msgctxt "#30077"
+msgid "A paused channel without an archive keeps downloading up to this much (64 MB: about a minute)."
+msgstr "Wstrzymany kanał bez archiwum pobiera dalej do tej wielkości (64 MB to ok. minuta)."
+
+msgctxt "#30078"
+msgid "{0:d} MB"
+msgstr "{0:d} MB"
+
+msgctxt "#30079"
+msgid "{0:d} h"
+msgstr "{0:d} godz."
+
+msgctxt "#30080"
+msgid "{0:d} days"
+msgstr "{0:d} dni"
+
+msgctxt "#30081"
+msgid "{0:d} min"
+msgstr "{0:d} min"
+
+msgctxt "#30082"
+msgid "|<< and >>| keys in live TV"
+msgstr "Klawisze |<< i >>| na żywo"
+
+msgctxt "#30083"
+msgid "|<< plays the running programme from its start, >>| goes back to the broadcast. Off: Kodi's own keys."
+msgstr "|<< odtwarza bieżący program od początku, >>| wraca do nadawania. Wyłączone: zwykłe działanie klawiszy w Kodi."
+
+msgctxt "#30084"
+msgid "Ask before resuming"
+msgstr "Pytaj przed wznowieniem"
+
+msgctxt "#30085"
+msgid "Off: a programme plays on from where it stopped without asking."
+msgstr "Wyłączone: program od razu leci dalej od miejsca przerwania, bez pytania."
+
+msgctxt "#30086"
+msgid "Remember from"
+msgstr "Zapamiętuj od"
+
+msgctxt "#30087"
+msgid "A programme watched for less than this starts from its beginning next time."
+msgstr "Program oglądany krócej niż tyle następnym razem zaczyna się od początku."
+
+msgctxt "#30088"
+msgid "Keep positions for"
+msgstr "Pamiętaj pozycje przez"
+
+msgctxt "#30089"
+msgid "Positions older than this are forgotten."
+msgstr "Starsze pozycje są zapominane."
+
+msgctxt "#30090"
+msgid "Ask when to download"
+msgstr "Pytaj, kiedy pobrać"
+
+msgctxt "#30091"
+msgid "A new recording asks when to download it. Off: as soon as the programme is in the archive (or at the download hours)."
+msgstr "Nowe nagranie pyta, kiedy je pobrać. Wyłączone: od razu, gdy program jest w archiwum (albo w godzinach pobierania)."
+
+msgctxt "#30092"
+msgid "Download only at set hours"
+msgstr "Pobieraj tylko w wybranych godzinach"
+
+msgctxt "#30093"
+msgid "Recordings without a time of their own download only between these hours (for example at night)."
+msgstr "Nagrania bez własnej godziny pobierają się tylko w tych godzinach (np. w nocy)."
+
+msgctxt "#30094"
+msgid "From"
+msgstr "Od"
+
+msgctxt "#30095"
+msgid "To"
+msgstr "Do"
+
+msgctxt "#30096"
+msgid "{0:d}:00"
+msgstr "{0:d}:00"
+
+msgctxt "#30097"
+msgid "Subfolders"
+msgstr "Podfoldery"
+
+msgctxt "#30098"
+msgid "Recordings go into a folder of their channel or their title (series)."
+msgstr "Nagrania trafiają do folderu kanału albo tytułu (serialu)."
+
+msgctxt "#30099"
+msgid "None"
+msgstr "Brak"
+
+msgctxt "#30100"
+msgid "Per channel"
+msgstr "Według kanału"
+
+msgctxt "#30101"
+msgid "Per title"
+msgstr "Według tytułu"
+
+msgctxt "#30102"
+msgid "File name"
+msgstr "Nazwa pliku"
+
+msgctxt "#30103"
+msgid "How the recording files are named."
+msgstr "Jak nazywają się pliki nagrań."
+
+msgctxt "#30104"
+msgid "Title - episode (channel) date"
+msgstr "Tytuł - odcinek (kanał) data"
+
+msgctxt "#30105"
+msgid "Title - episode date"
+msgstr "Tytuł - odcinek data"
+
+msgctxt "#30106"
+msgid "Date title - episode"
+msgstr "Data tytuł - odcinek"
+
+msgctxt "#30107"
+msgid "Delete recordings older than"
+msgstr "Usuwaj nagrania starsze niż"
+
+msgctxt "#30108"
+msgid "Recordings (and their files) older than this are deleted."
+msgstr "Nagrania (razem z plikami) starsze niż tyle są usuwane."
+
+msgctxt "#30109"
+msgid "Never"
+msgstr "Nigdy"
+
+msgctxt "#30110"
+msgid "Keep free on the disk"
+msgstr "Zostaw wolnego miejsca"
+
+msgctxt "#30111"
+msgid "A recording that would leave less free space is not downloaded."
+msgstr "Nagranie, po którym zostałoby mniej wolnego miejsca, nie jest pobierane."
+
+msgctxt "#30112"
+msgid "Notify when a recording is ready"
+msgstr "Powiadamiaj o gotowym nagraniu"
+
+msgctxt "#30113"
+msgid "A notification when a recording has been downloaded (errors are always shown)."
+msgstr "Powiadomienie po pobraniu nagrania (błędy są pokazywane zawsze)."
+
+msgctxt "#30114"
+msgid "Refresh the channel list now"
+msgstr "Odśwież listę kanałów teraz"
+
+msgctxt "#30115"
+msgid "Reads the channel list again (after playback stops: one connection)."
+msgstr "Wczytuje listę kanałów ponownie (po zatrzymaniu odtwarzania: jedno połączenie)."
+
+msgctxt "#30116"
+msgid "Download the guide now"
+msgstr "Pobierz przewodnik teraz"
+
+msgctxt "#30117"
+msgid "Downloads the guide again, without the saved copy."
+msgstr "Pobiera przewodnik ponownie, z pominięciem zapisanej kopii."
+
+msgctxt "#30118"
+msgid "Clear resume positions"
+msgstr "Wyczyść pozycje wznawiania"
+
+msgctxt "#30119"
+msgid "Forgets where every archive programme stopped."
+msgstr "Zapomina, gdzie zatrzymano programy z archiwum."
+
+msgctxt "#30120"
+msgid "Connection test"
+msgstr "Test połączenia"
+
+msgctxt "#30121"
+msgid "Measures the provider's answers: the live and archive playlists and one segment (only while nothing plays)."
+msgstr "Mierzy odpowiedzi dostawcy: playlistę na żywo, playlistę archiwum i jeden fragment (tylko gdy nic nie gra)."
+
+msgctxt "#30122"
+msgid "Add-on status"
+msgstr "Stan dodatku"
+
+msgctxt "#30123"
+msgid "Channels, guide, server, recordings, memory and the last slow channel starts."
+msgstr "Kanały, przewodnik, serwer, nagrania, pamięć i ostatnie wolne włączenia kanałów."
+
+msgctxt "#30124"
+msgid "Channel list: %d channels"
+msgstr "Lista kanałów: %d kanałów"
+
+msgctxt "#30125"
+msgid "The channel list could not be read"
+msgstr "Nie udało się wczytać listy kanałów"
+
+msgctxt "#30126"
+msgid "The channel list is read after playback stops (one connection)"
+msgstr "Lista wczyta się po zatrzymaniu odtwarzania (jedno połączenie)"
+
+msgctxt "#30127"
+msgid "Guide: %zu programmes, %zu channels changed"
+msgstr "Przewodnik: %zu programów, zmienione kanały: %zu"
+
+msgctxt "#30128"
+msgid "The guide could not be downloaded"
+msgstr "Nie udało się pobrać przewodnika"
+
+msgctxt "#30129"
+msgid "Stop playback first: the provider allows one connection."
+msgstr "Najpierw zatrzymaj odtwarzanie: dostawca pozwala na jedno połączenie."
+
+msgctxt "#30130"
+msgid "Clear all resume positions?"
+msgstr "Wyczyścić wszystkie pozycje wznawiania?"
+
+msgctxt "#30131"
+msgid "Resume positions cleared"
+msgstr "Pozycje wznawiania wyczyszczone"
+
+msgctxt "#30132"
+msgid "Resumed from %s"
+msgstr "Wznowiono od %s"
+
+msgctxt "#30134"
+msgid "The channel list has no groups."
+msgstr "Lista kanałów nie ma grup."
+
+msgctxt "#30135"
+msgid "Channels: %zu shown of %zu, groups: %zu"
+msgstr "Kanały: widoczne %zu z %zu, grupy: %zu"
+
+msgctxt "#30136"
+msgid "Guide: %zu channels, %zu programmes, read %s (%zu changed)"
+msgstr "Przewodnik: %zu kanałów, %zu programów, wczytany %s (zmienione: %zu)"
+
+msgctxt "#30137"
+msgid "Guide file downloaded: %s"
+msgstr "Plik przewodnika pobrany: %s"
+
+msgctxt "#30138"
+msgid "Server: %s"
+msgstr "Serwer: %s"
+
+msgctxt "#30139"
+msgid "Playing: %s"
+msgstr "Odtwarzanie: %s"
+
+msgctxt "#30140"
+msgid "none"
+msgstr "brak"
+
+msgctxt "#30141"
+msgid "Recordings: %zu, timers: %zu, next download: %s"
+msgstr "Nagrania: %zu, zaplanowane: %zu, najbliższe pobranie: %s"
+
+msgctxt "#30142"
+msgid "Kodi's memory: %lld MB (heap %lld MB)"
+msgstr "Pamięć Kodi: %lld MB (sterta %lld MB)"
+
+msgctxt "#30143"
+msgid "Slow channel starts (over 1 s):"
+msgstr "Wolne włączenia kanałów (ponad 1 s):"
+
+msgctxt "#30145"
+msgid "Channel: %s"
+msgstr "Kanał: %s"
+
+msgctxt "#30146"
+msgid "Live playlist: %d ms"
+msgstr "Playlista na żywo: %d ms"
+
+msgctxt "#30147"
+msgid "Archive playlist: %d ms"
+msgstr "Playlista archiwum: %d ms"
+
+msgctxt "#30148"
+msgid "Segment: first data %d ms, whole %d ms (%.1f MB, %.0f Mbit/s)"
+msgstr "Fragment: pierwsze dane %d ms, całość %d ms (%.1f MB, %.0f Mbit/s)"
+
+msgctxt "#30149"
+msgid "failed"
+msgstr "błąd"
+
+msgctxt "#30150"
+msgid "No channel with an archive."
+msgstr "Brak kanału z archiwum."
+
+msgctxt "#30151"
+msgid "Backup server: %s"
+msgstr "Serwer zapasowy: %s"
+
+msgctxt "#30152"
+msgid "%s  %s: playlist %d ms, segment %d ms"
+msgstr "%s  %s: playlista %d ms, fragment %d ms"
+
+msgctxt "#30153"
+msgid "Add-on memory: guide %.1f MB, stream buffers %.1f MB"
+msgstr "Pamięć dodatku: przewodnik %.1f MB, bufory strumienia %.1f MB"
+
+msgctxt "#30154"
+msgid "Guide past days as the archive"
+msgstr "Dni przewodnika wstecz jak archiwum"
+
+msgctxt "#30155"
+msgid "Sets Kodi's guide past days (PVR settings) to the longest archive of the list, so every programme of the archive can be chosen in the guide. More days take more memory. Turned off, the last value stays."
+msgstr "Ustawia dni wstecz przewodnika Kodi (ustawienia PVR) na najdłuższe archiwum z listy, żeby z przewodnika dało się wybrać każdy program z archiwum. Więcej dni to więcej pamięci. Wyłączenie zostawia ostatnią wartość."

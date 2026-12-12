@@ -3,6 +3,7 @@
 Kodi reads keymaps only from its own folders, so the service writes one there and handles the keys:
 live TV: |<< plays the running programme from its start (from the archive), >>| goes back to the
 broadcast after a pause or a rewind; a programme from the archive: the previous / next programme.
+Kodi's own |<< (the OSD button, a touch screen) is caught as its seek before the time-shift buffer.
 
 Resuming (the resumeArchive setting): the add-on writes the archive programme it opens to
 opened.txt; the service keeps the watched position of each programme in resume.json and, when one
@@ -72,16 +73,23 @@ def playing_live_channel() -> int:
     return item.get('id') or 0
 
 
+def play_running_programme() -> bool:
+    """Live TV: the running programme from its start (from the archive); False when not possible."""
+    channel = playing_live_channel()
+    if not channel:
+        return False
+    details = jsonrpc('PVR.GetChannelDetails', {'channelid': channel, 'properties': ['broadcastnow']})
+    broadcast = (details.get('channeldetails') or {}).get('broadcastnow') or {}
+    if not broadcast.get('broadcastid'):
+        return False
+    jsonrpc('Player.Open', {'item': {'broadcastid': broadcast['broadcastid']}})
+    return True
+
+
 def from_start() -> None:
     """Live TV: the running programme from its start; otherwise Kodi's own skip back."""
-    channel = playing_live_channel()
-    if channel:
-        details = jsonrpc('PVR.GetChannelDetails', {'channelid': channel, 'properties': ['broadcastnow']})
-        broadcast = (details.get('channeldetails') or {}).get('broadcastnow') or {}
-        if broadcast.get('broadcastid'):
-            jsonrpc('Player.Open', {'item': {'broadcastid': broadcast['broadcastid']}})
-            return
-    xbmc.executebuiltin('PlayerControl(Previous)')
+    if not play_running_programme():
+        xbmc.executebuiltin('PlayerControl(Previous)')
 
 
 def skip_next() -> None:
@@ -155,6 +163,13 @@ class ResumePlayer(xbmc.Player):
                                   defaultbutton=xbmcgui.DLG_YESNO_YES_BTN):
             self.seekTime(position)
         self.pause()
+
+    def onPlayBackSeek(self, time: int, seekOffset: int) -> None:
+        # Kodi's own skip back in live TV (the |<< button of the OSD or of a touch screen, which
+        # the keymap does not reach) seeks to the programme start, before the time-shift buffer:
+        # a negative time, which the seek bar never gives; the programme is opened from its start
+        if time < 0 and xbmcaddon.Addon(ADDON_ID).getSettingBool('hotkeys'):
+            play_running_programme()
 
     def onPlayBackStopped(self) -> None:
         self.save_position()
