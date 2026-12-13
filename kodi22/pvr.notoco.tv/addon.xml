@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addon
   id="pvr.notoco.tv"
-  version="1.5.5"
+  version="1.5.6"
   name="Notoco TV"
   provider-name="notoco">
   <requires>
@@ -16,7 +16,7 @@
   </requires>
   <extension
     point="kodi.pvrclient"
-    library_linux="pvr.notoco.tv.so.1.5.5"/>
+    library_linux="pvr.notoco.tv.so.1.5.6"/>
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
     <platform>linux-aarch64</platform>
@@ -25,7 +25,12 @@
     <summary lang="pl_PL">Klient TV dla listy IPTV z serwera Flussonic</summary>
     <description lang="en_GB">Live TV, a seekable archive and recordings from the archive. The add-on reads the streams itself, so a channel switch takes a fraction of a second.</description>
     <description lang="pl_PL">Telewizja na żywo, archiwum z przewijaniem i nagrania z archiwum. Dodatek sam czyta strumienie, więc zmiana kanału trwa ułamek sekundy.</description>
-    <news>1.5.5
+    <news>1.5.6
+- Konta Xtream Codes: adres get.php lub player_api.php z loginem i hasłem jako źródło listy; kanały, przewodnik panelu (gdy nie podano własnego), TV na żywo z przesunięciem czasu, archiwum i nagrania
+- Wybór grup przy długiej liście (ponad 30 grup) startuje bez zaznaczeń; przy dużym panelu wybierz tylko potrzebne grupy, bo przy tysiącach kanałów Kodi długo buduje przewodnik
+- Hasło konta Xtream nie trafia do logu
+
+1.5.5
 - Wersja na Androida i Android TV (Kodi 22, 64-bit i 32-bit)
 - Nagrania zapisywane do .mp4 przez FFmpeg wbudowany w Kodi: FFmpeg Tools nie jest już potrzebny
 - |&lt;&lt; na ekranie (menu odtwarzania, ekran dotykowy) w TV na żywo też włącza program od początku
