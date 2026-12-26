@@ -22,7 +22,9 @@ DEFAULT_PORT = 8090  # JSON API over HTTP
 LOCAL_HOSTS = ('127.0.0.1', 'localhost', '::1')
 HYPERION_TIMEOUT = 2
 HYPERION_ADDON = 'service.hyperion.ng'
-HYPERION_DB = '/storage/.kodi/userdata/addon_data/%s/db/hyperion.db' % HYPERION_ADDON
+# the ce-canary build: its own Hyperion add-on, Kodi sends the picture (setting KODI_FEED, 1: only while a video plays)
+CANARY_ADDON = 'service.hyperion.canary'
+HYPERION_DB = '/storage/.kodi/userdata/addon_data/%s/db/hyperion.db'
 # the values of the calibration the HDR correction replaces
 ADJUSTMENT_KEYS = ('gammaRed', 'gammaGreen', 'gammaBlue', 'saturationGain', 'brightnessGain')
 # the saved calibration, if it can not be read from the database of Hyperion
@@ -112,6 +114,14 @@ def server() -> tuple[str, int]:
 
 def is_local() -> bool:
     return server()[0].lower() in LOCAL_HOSTS
+
+
+def canary() -> bool:
+    return xbmc.getCondVisibility('System.AddonIsEnabled(%s)' % CANARY_ADDON)
+
+
+def hyperion_addon() -> str:
+    return CANARY_ADDON if canary() else HYPERION_ADDON
 
 
 def request(data: dict, show_error: bool = True) -> dict | None:
@@ -359,6 +369,8 @@ def pause_black(paused: bool) -> None:
 
 def grabber(enabled: bool) -> None:
     # the Amlogic grabber also takes the menus: on only while a video plays, the idle black shows otherwise
+    if canary() and is_local():
+        return  # no Amlogic grabber: Kodi sends the picture only while a video plays (KODI_FEED 1)
     data = {'command': 'componentstate', 'componentstate': {'component': 'GRABBER', 'state': enabled}, 'tan': 1}
     request(data, show_error=False)
 
@@ -378,7 +390,7 @@ def _saved_adjustment() -> dict:
 def _database_adjustment() -> dict:
     import sqlite3
     try:
-        database = sqlite3.connect('file:%s?mode=ro' % HYPERION_DB, uri=True, timeout=2)
+        database = sqlite3.connect('file:%s?mode=ro' % (HYPERION_DB % hyperion_addon()), uri=True, timeout=2)
         try:
             row = database.execute("SELECT config FROM settings WHERE type = 'color' AND hyperion_inst = 0").fetchone()
         finally:
@@ -434,7 +446,7 @@ def restart() -> None:
         return
     for state in ('false', 'true'):
         xbmc.executeJSONRPC('{"jsonrpc":"2.0","method":"Addons.SetAddonEnabled","id":7,'
-                            '"params":{"addonid":"%s","enabled":%s}}' % (HYPERION_ADDON, state))
+                            '"params":{"addonid":"%s","enabled":%s}}' % (hyperion_addon(), state))
         if state == 'false':
             xbmc.sleep(2000)
     # the service sets the state and the brightness again when Hyperion is up
